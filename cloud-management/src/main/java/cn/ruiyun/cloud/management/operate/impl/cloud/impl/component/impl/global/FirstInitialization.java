@@ -133,7 +133,7 @@ public class FirstInitialization extends BaseInitialization {
     }
 
     @Override
-    public long getOrder() {
+    public int getOrder() {
         return Integer.MIN_VALUE;
     }
 }

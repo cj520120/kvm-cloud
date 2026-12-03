@@ -33,7 +33,7 @@ public class KeepalivedInitialization extends BaseInitialization {
     }
 
     @Override
-    public long getOrder() {
+    public int getOrder() {
         return 0;
     }
 
