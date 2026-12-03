@@ -40,15 +40,15 @@ public class GuestController extends BaseController {
     }
 
     @GetMapping("/api/guest/search")
-    public ResultUtil<Page<GuestModel>> search(@RequestParam(value = "guestType", required = false) Integer guestType,
-                                               @RequestParam(value = "groupId", required = false) Integer groupId,
-                                               @RequestParam(value = "networkId", required = false) Integer networkId,
-                                               @RequestParam(value = "hostId", required = false) Integer hostId,
-                                               @RequestParam(value = "schemeId", required = false) Integer schemeId,
+    public ResultUtil<Page<GuestModel>> search(@RequestParam(value = "guestType", required = false) Long guestType,
+                                               @RequestParam(value = "groupId", required = false) Long groupId,
+                                               @RequestParam(value = "networkId", required = false) Long networkId,
+                                               @RequestParam(value = "hostId", required = false) Long hostId,
+                                               @RequestParam(value = "schemeId", required = false) Long schemeId,
                                                @RequestParam(value = "status", required = false) Integer status,
                                                @RequestParam(value = "keyword", required = false) String keyword,
-                                               @RequestParam("no") int no,
-                                               @RequestParam("size") int size) {
+                                               @RequestParam("no") long no,
+                                               @RequestParam("size") long size) {
         Page<GuestEntity> page = this.guestService.search(guestType, groupId, networkId, hostId, schemeId, status, keyword, no, size);
 
         List<GuestModel> models = this.convertService.initGuestList(page.getList());
@@ -58,20 +58,20 @@ public class GuestController extends BaseController {
     }
 
     @GetMapping("/api/guest/info")
-    public ResultUtil<GuestModel> getGuestInfo(@RequestParam("guestId") int guestId) {
+    public ResultUtil<GuestModel> getGuestInfo(@RequestParam("guestId") long guestId) {
         GuestEntity guest = this.guestService.getGuestInfo(guestId);
         return ResultUtil.success(this.convertService.initGuestModel(guest));
     }
 
     @GetMapping("/api/guest/graphics")
-    public ResultUtil<GraphicsModel> getGuestGraphics(@RequestParam("guestId") int guestId) {
+    public ResultUtil<GraphicsModel> getGuestGraphics(@RequestParam("guestId") long guestId) {
         GraphicsModel graphics = this.guestService.getGuestGraphics(guestId);
 
         return ResultUtil.success(graphics);
     }
 
     @GetMapping("/api/guest/network")
-    public ResultUtil<List<GuestNetworkModel>> listGuestNetworks(@RequestParam("guestId") int guestId) {
+    public ResultUtil<List<GuestNetworkModel>> listGuestNetworks(@RequestParam("guestId") long guestId) {
         List<GuestNetworkEntity> nics = this.networkService.listGuestNetworks(guestId);
         BeanConverter.Converter<GuestNetworkEntity, GuestNetworkModel> converter = this.convertService::initGuestNetworkModel;
         List<GuestNetworkModel> models = BeanConverter.convert(nics, converter);
@@ -79,7 +79,7 @@ public class GuestController extends BaseController {
     }
 
     @GetMapping("/api/guest/disk")
-    public ResultUtil<List<VolumeModel>> listGuestVolumes(@RequestParam("guestId") int guestId) {
+    public ResultUtil<List<VolumeModel>> listGuestVolumes(@RequestParam("guestId") long guestId) {
         List<VolumeEntity> volumes = this.volumeService.listGuestVolumes(guestId);
         List<VolumeModel> models = volumes.stream().map(this.convertService::initVolumeModel).collect(Collectors.toList());
         return ResultUtil.success(models);

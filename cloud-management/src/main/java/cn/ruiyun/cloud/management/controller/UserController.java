@@ -135,8 +135,8 @@ public class UserController extends BaseController {
 
     @GetMapping("/api/user/search")
     public ResultUtil<Page<UserModel>> search(@RequestParam("keyword") String keyword,
-                                              @RequestParam("no") int no,
-                                              @RequestParam("size") int size) {
+                                              @RequestParam("no") long no,
+                                              @RequestParam("size") long size) {
 
         Page<UserEntity> page = userUiService.search(keyword, no, size);
         return ResultUtil.success(Page.convert(page, this.convertService::initUserModel));

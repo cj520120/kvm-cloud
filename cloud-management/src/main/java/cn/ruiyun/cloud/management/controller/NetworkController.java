@@ -53,7 +53,7 @@ public class NetworkController extends BaseController {
     }
 
     @GetMapping("/api/network/info")
-    public ResultUtil<NetworkModel> getNetworkInfo(@RequestParam("networkId") int networkId) {
+    public ResultUtil<NetworkModel> getNetworkInfo(@RequestParam("networkId") long networkId) {
         NetworkEntity network = networkService.getNetworkInfo(networkId);
         return ResultUtil.success(this.convertService.initNetworkModel(network));
 
@@ -64,8 +64,8 @@ public class NetworkController extends BaseController {
                                                        @RequestParam(value = "type", required = false) String type,
                                                        @RequestParam(value = "status", required = false) String status,
                                                        @RequestParam(value = "bridgeType", required = false) String bridgeType,
-                                                       @RequestParam("no") int no,
-                                                       @RequestParam("size") int size) {
+                                                       @RequestParam("no") long no,
+                                                       @RequestParam("size") long size) {
 
         Page<NetworkEntity> page = networkService.search(type, status, bridgeType, keyword, no, size);
         Page<SimpleNetworkModel> pageModel = Page.convert(page, source -> BeanConverter.convert(source, SimpleNetworkModel.class));
@@ -114,7 +114,7 @@ public class NetworkController extends BaseController {
 
     @PermissionRequire(role = Constant.UserType.ADMIN)
     @GetMapping("/api/network/nics")
-    public ResultUtil<List<NicMode>> listNetworkNic(@RequestParam("networkId") int networkId) {
+    public ResultUtil<List<NicMode>> listNetworkNic(@RequestParam("networkId") long networkId) {
         List<GuestNetworkEntity> nics = networkService.listNetworkNic(networkId);
         List<NicMode> modes = nics.stream().map(this.convertService::initNicModel).collect(Collectors.toList());
         return ResultUtil.success(modes);

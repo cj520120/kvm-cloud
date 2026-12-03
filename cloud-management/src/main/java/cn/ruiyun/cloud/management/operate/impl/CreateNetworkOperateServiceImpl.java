@@ -37,7 +37,7 @@ public class CreateNetworkOperateServiceImpl extends AbstractOperateService<Crea
             case Constant.NetworkType.FLAT:
             case Constant.NetworkType.VLAN: {
                 List<HostEntity> hosts = hostDao.listAll();
-                List<Integer> hostIds = hosts.stream().filter(t -> Objects.equals(Constant.HostStatus.ONLINE, t.getStatus())).map(HostEntity::getHostId).collect(Collectors.toList());
+                List<Long> hostIds = hosts.stream().filter(t -> Objects.equals(Constant.HostStatus.ONLINE, t.getStatus())).map(HostEntity::getHostId).collect(Collectors.toList());
                 if (ObjectUtils.isEmpty(hostIds)) {
                     NetworkEntity network = networkDao.findById(param.getNetworkId());
                     network.setStatus(Constant.NetworkStatus.INSTALL);

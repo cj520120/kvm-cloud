@@ -30,23 +30,23 @@ public class ComponentGuestEntity {
     public static final String LAST_ACTIVE_TIME = "last_active_time";
     public static final String SESSION_ID = "session_id";
     @TableId(type = IdType.AUTO, value = COMPONENT_GUEST_ID)
-    private Integer componentGuestId;
+    private Long componentGuestId;
     @TableField(COMPONENT_ID)
-    private Integer componentId;
+    private Long componentId;
     @TableField(COMPONENT_TYPE)
     private Integer componentType;
     @TableField(COMPONENT_VERSION)
     private String componentVersion;
     @TableField(HOST_ID)
-    private Integer hostId;
+    private Long hostId;
     @TableField(GUEST_ID)
-    private Integer guestId;
+    private Long guestId;
     @TableField(SESSION_ID)
     private String sessionId;
     @TableField(COMPONENT_STATUS)
     private Integer status;
     @TableField(ERROR_COUNT)
-    private int errorCount;
+    private long errorCount;
     @TableField(CREATE_TIME)
     private Date createTime;
     @TableField(LAST_ACTIVE_TIME)

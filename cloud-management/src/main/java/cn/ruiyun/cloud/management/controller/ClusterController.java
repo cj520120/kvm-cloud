@@ -18,7 +18,7 @@ public class ClusterController {
 
     @ClusterSignRequire
     @PostMapping("/api/cluster/host/forward")
-    public ResultUtil<Void> report(@RequestParam("hostId") int hostId, @RequestParam("command") int command, @RequestParam("data") String data) {
+    public ResultUtil<Void> report(@RequestParam("hostId") long hostId, @RequestParam("command") int command, @RequestParam("data") String data) {
         HostClientManager.send(hostId, command, data.getBytes(StandardCharsets.UTF_8));
         return ResultUtil.<Void>builder().code(ErrorCode.AGENT_TASK_ASYNC_WAIT).build();
     }

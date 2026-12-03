@@ -16,7 +16,7 @@ public class StorageDao {
     @Autowired
     private StorageMapper mapper;
 
-    public StorageEntity findById(int id) {
+    public StorageEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -24,9 +24,9 @@ public class StorageDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<StorageEntity> search(Integer storageType, Integer storageStatus, String keyword, int no, int size) {
+    public Page<StorageEntity> search(String storageType, Long storageStatus, String keyword, long no, long size) {
         QueryWrapper<StorageEntity> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq(storageType != null, StorageEntity.STORAGE_TYPE, storageType);
+        queryWrapper.eq(!ObjectUtils.isEmpty(storageType), StorageEntity.STORAGE_TYPE, storageType);
         queryWrapper.eq(storageStatus != null, StorageEntity.STORAGE_STATUS, storageStatus);
         queryWrapper.eq(StorageEntity.STORAGE_HOST_ID, 0);
         if (!ObjectUtils.isEmpty(keyword)) {
@@ -36,8 +36,8 @@ public class StorageDao {
                 wrapper.like(StorageEntity.STORAGE_NAME, condition);
             });
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
+        long nOffset = (no - 1) * size;
         queryWrapper.last("limit " + nOffset + ", " + size);
         List<StorageEntity> storageList = this.mapper.selectList(queryWrapper);
         Page<StorageEntity> page = Page.create(nCount, nOffset, size);
@@ -45,15 +45,15 @@ public class StorageDao {
         return page;
     }
 
-    public List<StorageEntity> listByHostId(int hostId) {
+    public List<StorageEntity> listByHostId(long hostId) {
         return mapper.selectList(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_HOST_ID, hostId));
     }
 
-    public void deleteByHostId(int hostId) {
+    public void deleteByHostId(long hostId) {
         mapper.delete(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_HOST_ID, hostId));
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -75,7 +75,7 @@ public class StorageDao {
         return mapper.selectOne(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_NAME, name));
     }
 
-    public StorageEntity findByLocalStorage(int parentStorageId, int hostId) {
+    public StorageEntity findByLocalStorage(long parentStorageId, long hostId) {
         return mapper.selectOne(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_PARENT_ID, parentStorageId).eq(StorageEntity.STORAGE_HOST_ID, hostId));
     }
 
@@ -83,7 +83,7 @@ public class StorageDao {
         return mapper.selectList(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_HOST_ID, 0).eq(StorageEntity.STORAGE_TYPE, Constant.StorageType.LOCAL));
     }
 
-    public List<StorageEntity> listStorageByParentStorageId(int storageId) {
+    public List<StorageEntity> listStorageByParentStorageId(long storageId) {
         return mapper.selectList(new QueryWrapper<StorageEntity>().eq(StorageEntity.STORAGE_PARENT_ID, storageId));
     }
 }

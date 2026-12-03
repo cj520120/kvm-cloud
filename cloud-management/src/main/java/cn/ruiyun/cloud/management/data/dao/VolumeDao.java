@@ -15,7 +15,7 @@ public class VolumeDao {
     @Autowired
     private VolumeMapper mapper;
 
-    public VolumeEntity findById(int id) {
+    public VolumeEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -23,7 +23,7 @@ public class VolumeDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<VolumeEntity> search(Integer storageId, Integer status, Integer templateId, String volumeType, String keyword, int no, int size) {
+    public Page<VolumeEntity> search(Long storageId, Integer status, Long templateId, String volumeType, String keyword, long no, long size) {
         QueryWrapper<VolumeEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(storageId != null, VolumeEntity.STORAGE_ID, storageId);
         queryWrapper.eq(templateId != null, VolumeEntity.TEMPLATE_ID, templateId);
@@ -37,8 +37,8 @@ public class VolumeDao {
                         .or().like(VolumeEntity.VOLUME_DESCRIPTION, condition);
             });
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
+        long nOffset = (no - 1) * size;
         queryWrapper.last("limit " + nOffset + ", " + size);
         List<VolumeEntity> volumeList = this.mapper.selectList(queryWrapper);
         Page<VolumeEntity> page = Page.create(nCount, nOffset, size);
@@ -47,25 +47,25 @@ public class VolumeDao {
 
     }
 
-    public List<VolumeEntity> listByGuestId(int guestId) {
+    public List<VolumeEntity> listByGuestId(long guestId) {
         QueryWrapper<VolumeEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(VolumeEntity.GUEST_ID, guestId);
         return mapper.selectList(wrapper);
     }
 
-    public VolumeEntity findByGuestIdAndDevice(int guestId, int device) {
+    public VolumeEntity findByGuestIdAndDevice(long guestId, long device) {
         QueryWrapper<VolumeEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(VolumeEntity.GUEST_ID, guestId).eq(VolumeEntity.DEVICE_ID, device);
         return mapper.selectOne(wrapper);
     }
 
-    public int countByStorageId(int storageId) {
+    public long countByStorageId(long storageId) {
         QueryWrapper<VolumeEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(VolumeEntity.STORAGE_ID, storageId);
         return Math.toIntExact(mapper.selectCount(wrapper));
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -78,11 +78,11 @@ public class VolumeDao {
         return entity;
     }
 
-    public List<VolumeEntity> listByStorageId(int storageId) {
+    public List<VolumeEntity> listByStorageId(long storageId) {
         return mapper.selectList(new QueryWrapper<VolumeEntity>().eq(VolumeEntity.STORAGE_ID, storageId));
     }
 
-    public List<VolumeEntity> listByStorageIdAndStatus(int storageId, int status) {
+    public List<VolumeEntity> listByStorageIdAndStatus(long storageId, int status) {
         return mapper.selectList(new QueryWrapper<VolumeEntity>().eq(VolumeEntity.STORAGE_ID, storageId).eq(VolumeEntity.VOLUME_STATUS, status));
     }
 

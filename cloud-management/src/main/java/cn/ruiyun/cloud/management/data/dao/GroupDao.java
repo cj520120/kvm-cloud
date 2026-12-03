@@ -16,7 +16,7 @@ public class GroupDao {
     @Autowired
     private GroupMapper mapper;
 
-    public GroupEntity findById(int id) {
+    public GroupEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -24,14 +24,14 @@ public class GroupDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<GroupEntity> search(String keyword, int no, int size) {
+    public Page<GroupEntity> search(String keyword, long no, long size) {
         QueryWrapper<GroupEntity> wrapper = new QueryWrapper<>();
         if (!ObjectUtils.isEmpty(keyword)) {
             String condition = "%" + keyword + "%";
             wrapper.like(GroupEntity.GROUP_NAME, condition);
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
+        long nOffset = (no - 1) * size;
         wrapper.last("limit " + nOffset + ", " + size);
         List<GroupEntity> list = this.mapper.selectList(wrapper);
         Page<GroupEntity> page = Page.create(nCount, nOffset, size);
@@ -39,7 +39,7 @@ public class GroupDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -52,7 +52,7 @@ public class GroupDao {
         return entity;
     }
 
-    public List<GroupEntity> listByIds(List<Integer> groupIds) {
+    public List<GroupEntity> listByIds(List<Long> groupIds) {
         if (ObjectUtils.isEmpty(groupIds)) {
             return new ArrayList<>();
         }

@@ -13,7 +13,7 @@ public class ComponentGuestDao {
     @Autowired
     private ComponentGuestMapper mapper;
 
-    public ComponentGuestEntity findById(int id) {
+    public ComponentGuestEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -21,7 +21,7 @@ public class ComponentGuestDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -34,25 +34,25 @@ public class ComponentGuestDao {
         return entity;
     }
 
-    public void deleteByComponentId(int componentId) {
+    public void deleteByComponentId(long componentId) {
         mapper.delete(new QueryWrapper<ComponentGuestEntity>().eq(ComponentGuestEntity.COMPONENT_ID, componentId));
     }
 
-    public List<ComponentGuestEntity> listByComponentId(Integer componentId) {
+    public List<ComponentGuestEntity> listByComponentId(Long componentId) {
         return mapper.selectList(new QueryWrapper<ComponentGuestEntity>().eq(ComponentGuestEntity.COMPONENT_ID, componentId));
     }
 
-    public ComponentGuestEntity findByGuestId(Integer guestId) {
+    public ComponentGuestEntity findByGuestId(Long guestId) {
         return mapper.selectOne(new QueryWrapper<ComponentGuestEntity>().eq(ComponentGuestEntity.GUEST_ID, guestId));
     }
 
-    public List<ComponentGuestEntity> listByComponentIdAndHostId(int componentId, int hostId) {
+    public List<ComponentGuestEntity> listByComponentIdAndHostId(long componentId, long hostId) {
         return mapper.selectList(new QueryWrapper<ComponentGuestEntity>()
                 .eq(ComponentGuestEntity.COMPONENT_ID, componentId)
                 .eq(ComponentGuestEntity.HOST_ID, hostId));
     }
 
-    public void deleteByGuestId(Integer guestId) {
+    public void deleteByGuestId(Long guestId) {
         mapper.delete(new QueryWrapper<ComponentGuestEntity>().eq(ComponentGuestEntity.GUEST_ID, guestId));
     }
 }

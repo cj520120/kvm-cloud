@@ -13,17 +13,17 @@ public class ConfigDao {
     @Autowired
     private ConfigMapper mapper;
 
-    public ConfigEntity findById(int id) {
+    public ConfigEntity findById(long id) {
         return mapper.selectById(id);
     }
 
-    public ConfigEntity findByAllocateKey(String key, int type, int id) {
+    public ConfigEntity findByAllocateKey(String key, int type, long id) {
         QueryWrapper<ConfigEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(ConfigEntity.CONFIG_KEY, key).eq(ConfigEntity.CONFIG_ALLOCATE_TYPE, type).eq(ConfigEntity.CONFIG_ALLOCATE_ID, id);
         return mapper.selectOne(queryWrapper);
     }
 
-    public List<ConfigEntity> listByAllocate(int type, int id) {
+    public List<ConfigEntity> listByAllocate(int type, long id) {
         QueryWrapper<ConfigEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(ConfigEntity.CONFIG_ALLOCATE_TYPE, type).eq(ConfigEntity.CONFIG_ALLOCATE_ID, id);
         return mapper.selectList(queryWrapper);
@@ -33,11 +33,11 @@ public class ConfigDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
-    public void deleteByAllocate(int type, int id) {
+    public void deleteByAllocate(int type, long id) {
         QueryWrapper<ConfigEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(ConfigEntity.CONFIG_ALLOCATE_TYPE, type).eq(ConfigEntity.CONFIG_ALLOCATE_ID, id);
         mapper.delete(queryWrapper);

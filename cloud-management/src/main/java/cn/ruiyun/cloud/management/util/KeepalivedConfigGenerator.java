@@ -11,7 +11,7 @@ public class KeepalivedConfigGenerator {
     /**
      * 生成 nodeid / router_id
      */
-    public static String generateRouterId(String networkPoolId, int componentId) {
+    public static String generateRouterId(String networkPoolId, long componentId) {
         try {
             String seed = networkPoolId + "|" + componentId;
             MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -31,26 +31,26 @@ public class KeepalivedConfigGenerator {
     /**
      * 生成 virtual_router_id (1~255)
      */
-    public static int generateVrid(String networkPoolId, int componentId) {
+    public static long generateVrid(String networkPoolId, long componentId) {
         String seed = networkPoolId + "|" + componentId;
-        int hash = seed.hashCode();
+        long hash = seed.hashCode();
         return Math.abs(hash) % 255 + 1;
     }
 
     /**
      * 生成全局组播地址 224.0.0.x
      */
-    public static String generateMcastGroup4(String networkPoolId, int componentId) {
+    public static String generateMcastGroup4(String networkPoolId, long componentId) {
         String seed = networkPoolId + "|" + componentId;
-        int hash = seed.hashCode();
-        int last = Math.abs(hash) % 253 + 2;
+        long hash = seed.hashCode();
+        long last = Math.abs(hash) % 253 + 2;
         return "224.0.0." + last;
     }
 
     /**
      * 生成 8 位认证密码
      */
-    public static String generatePassword(String networkPoolId, int componentId) {
+    public static String generatePassword(String networkPoolId, long componentId) {
         try {
             String seed = networkPoolId + "|" + componentId;
             MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -70,10 +70,10 @@ public class KeepalivedConfigGenerator {
     public static void main(String[] args) {
         // 你的业务参数
         String networkPoolId = "12345678-1234-4321-abcd-abcdef123456";
-        int componentId = 10;
+        long componentId = 10;
 
         String routerId = generateRouterId(networkPoolId, componentId);
-        int vrid = generateVrid(networkPoolId, componentId);
+        long vrid = generateVrid(networkPoolId, componentId);
         String mcast = generateMcastGroup4(networkPoolId, componentId);
         String pass = generatePassword(networkPoolId, componentId);
 

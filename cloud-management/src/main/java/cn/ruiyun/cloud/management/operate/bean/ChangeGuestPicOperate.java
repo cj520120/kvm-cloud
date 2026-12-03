@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChangeGuestPicOperate extends BaseOperateParam {
-    private int guestId;
+    private long guestId;
     private String domain;
     private String bus;
     private String slot;

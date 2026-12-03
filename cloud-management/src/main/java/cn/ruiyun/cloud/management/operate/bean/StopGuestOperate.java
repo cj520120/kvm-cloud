@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StopGuestOperate extends BaseOperateParam {
-    private int guestId;
+    private long guestId;
     private boolean force;
     private boolean destroy;
 

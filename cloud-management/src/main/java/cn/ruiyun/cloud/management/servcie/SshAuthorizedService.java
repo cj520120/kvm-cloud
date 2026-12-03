@@ -47,13 +47,13 @@ public class SshAuthorizedService extends AbstractService {
         return list;
     }
 
-    public Page<SshAuthorizedEntity> search(String keyword, int no, int size) {
+    public Page<SshAuthorizedEntity> search(String keyword, long no, long size) {
 
         Page<SshAuthorizedEntity> page = this.sshAuthorizedDao.search(keyword, no, size);
         return page;
     }
 
-    public SshAuthorizedEntity getSshKey(int id) {
+    public SshAuthorizedEntity getSshKey(long id) {
         SshAuthorizedEntity entity = this.sshAuthorizedDao.findById(id);
         if (entity == null) {
             throw new CodeException(ErrorCode.SSH_AUTHORIZED_NOT_FOUND, "SSH公钥不存在");
@@ -71,7 +71,7 @@ public class SshAuthorizedService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void deleteSshKey(int id) {
+    public void deleteSshKey(long id) {
         this.sshAuthorizedDao.deleteById(id);
         NotifyContextHolderUtil.append(NotifyData.<Void>builder().id(id).type(Constant.NotifyType.UPDATE_SSH).build());
 
@@ -107,7 +107,7 @@ public class SshAuthorizedService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public SshAuthorizedEntity modifySshKey(int id, String name) {
+    public SshAuthorizedEntity modifySshKey(long id, String name) {
         SshAuthorizedEntity entity = this.sshAuthorizedDao.findById(id);
         if (entity == null) {
             throw new CodeException(ErrorCode.SSH_AUTHORIZED_NOT_FOUND, "SSH公钥不存在");
@@ -118,7 +118,7 @@ public class SshAuthorizedService extends AbstractService {
         return entity;
     }
 
-    public String createDownloadKey(int id) {
+    public String createDownloadKey(long id) {
         SshAuthorizedEntity entity = this.sshAuthorizedDao.findById(id);
         if (entity == null) {
             throw new CodeException(ErrorCode.SSH_AUTHORIZED_NOT_FOUND, "SSH公钥不存在");

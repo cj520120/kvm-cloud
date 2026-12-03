@@ -17,7 +17,7 @@ public class HostCreateRequest {
     private String hostIp;
     private String uri;
     private String nic;
-    private int role;
+    private long role;
 
     public void validate() {
         if (StringUtils.isEmpty(displayName)) {

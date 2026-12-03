@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class HostContext implements ConnectContext {
-    private int hostId;
+    private long hostId;
     private String sessionId;
 
 }

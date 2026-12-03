@@ -33,12 +33,12 @@ public class WebListen extends AbstractWsService<WsMessage<MapData>, String> {
     }
 
     @Override
-    protected int getSocketType() {
+    protected long getSocketType() {
         return SocketType.WEB_SOCKET;
     }
 
     @Override
-    protected int getTimeoutSeconds() {
+    protected long getTimeoutSeconds() {
         return 30;
     }
 }

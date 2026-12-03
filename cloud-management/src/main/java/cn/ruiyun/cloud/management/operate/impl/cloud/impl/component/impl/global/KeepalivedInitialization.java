@@ -15,8 +15,8 @@ import java.util.*;
 
 @Component
 public class KeepalivedInitialization extends BaseInitialization {
-    public static final int MASTER_PRIORITY = 100;
-    public static final int SLAVE_PRIORITY = 90;
+    public static final long MASTER_PRIORITY = 100;
+    public static final long SLAVE_PRIORITY = 90;
 
     @Override
     public boolean isSupport(int componentType) {
@@ -33,7 +33,7 @@ public class KeepalivedInitialization extends BaseInitialization {
     }
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return 0;
     }
 

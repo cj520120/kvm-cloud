@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class TemplateScriptRequest {
-    private int templateId;
+    private long templateId;
     private String localCloudCfg;
     private String vendorData;
     private int cloudWaitFlag;

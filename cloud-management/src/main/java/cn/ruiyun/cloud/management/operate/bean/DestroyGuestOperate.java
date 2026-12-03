@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DestroyGuestOperate extends BaseOperateParam {
-    private int guestId;
+    private long guestId;
 
     @Override
     public int getType() {

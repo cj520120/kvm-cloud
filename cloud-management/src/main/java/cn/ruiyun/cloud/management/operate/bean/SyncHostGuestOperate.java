@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SyncHostGuestOperate extends BaseOperateParam {
-    private int hostId;
+    private long hostId;
 
     @Override
     public int getType() {

@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class DestroyVolumeOperate extends BaseOperateParam {
-    private int volumeId;
+    private long volumeId;
 
     @Override
     public int getType() {

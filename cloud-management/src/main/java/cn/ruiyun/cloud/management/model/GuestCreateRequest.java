@@ -17,21 +17,21 @@ public class GuestCreateRequest {
     private int category;
     private int bootstrapType;
     private String bootDeviceDriver;
-    private int schemeId;
-    private int networkId;
+    private long schemeId;
+    private long networkId;
     private String arch;
     private String networkDeviceDriver;
-    private int bindHostId;
-    private int hostId;
-    private int isoTemplateId;
-    private int diskTemplateId;
-    private int volumeId;
-    private int storageId;
+    private long bindHostId;
+    private long hostId;
+    private long isoTemplateId;
+    private long diskTemplateId;
+    private long volumeId;
+    private long storageId;
     private long diskSize;
-    private int groupId;
+    private long groupId;
     private String hostname;
     private String password;
-    private int sshId;
+    private long sshId;
     private String initVendorData;
 
     public void validate() {

@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VCpuTune {
-    private int vcpu;
+    private long vcpu;
     private int cpuset;
 }

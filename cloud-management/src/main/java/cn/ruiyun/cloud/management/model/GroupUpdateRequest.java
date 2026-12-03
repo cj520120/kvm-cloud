@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GroupUpdateRequest {
-    private int groupId;
+    private long groupId;
     private String groupName;
 
     public void validate() {

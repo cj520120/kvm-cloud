@@ -37,7 +37,7 @@ public class GuestService extends AbstractService {
     @Autowired
     private CacheService cacheService;
 
-    private void checkSystemComponentComplete(int networkId) {
+    private void checkSystemComponentComplete(long networkId) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null || !Objects.equals(network.getStatus(), Constant.NetworkStatus.READY)) {
             throw new CodeException(ErrorCode.NETWORK_NOT_READY, "网络服务未初始化完成,请稍后重试");
@@ -50,18 +50,18 @@ public class GuestService extends AbstractService {
         return guestList;
     }
 
-    public Page<GuestEntity> search(Integer guestType, Integer groupId, Integer networkId, Integer hostId, Integer schemeId, Integer status, String keyword, int no, int size) {
+    public Page<GuestEntity> search(Long guestType, Long groupId, Long networkId, Long hostId, Long schemeId, Integer status, String keyword, long no, long size) {
 
         Page<GuestEntity> page = this.guestDao.search(guestType, groupId, networkId, hostId, schemeId, status, keyword, no, size);
         return page;
     }
 
 
-    public List<GuestEntity> listSystemGuests(int componentId) {
+    public List<GuestEntity> listSystemGuests(long componentId) {
         return this.guestDao.listComponentGuest(componentId);
     }
 
-    public GuestEntity getGuestInfo(int guestId) {
+    public GuestEntity getGuestInfo(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest == null) {
             throw new CodeException(ErrorCode.GUEST_NOT_FOUND, "虚拟机不存在");
@@ -69,7 +69,7 @@ public class GuestService extends AbstractService {
         return guest;
     }
 
-    public GuestEntity bindGuestHost(int guestId, int hostId) {
+    public GuestEntity bindGuestHost(long guestId, long hostId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest == null) {
             throw new CodeException(ErrorCode.GUEST_NOT_FOUND, "虚拟机不存在");
@@ -92,12 +92,12 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity createGuest(int groupId, String description, int systemCategory, int bootstrapType, String deviceDriver, int bindHostId,
-                                   int hostId, int schemeId, int networkId, String networkDeviceType,
-                                   int isoTemplateId, int diskTemplateId, int volumeId,
-                                   int storageId, long size, String hostName, String password, int sshId, String arch, String initVendorData) {
+    public GuestEntity createGuest(long groupId, String description, int systemCategory, int bootstrapType, String deviceDriver, long bindHostId,
+                                   long hostId, long schemeId, long networkId, String networkDeviceType,
+                                   long isoTemplateId, long diskTemplateId, long volumeId,
+                                   long storageId, long size, String hostName, String password, long sshId, String arch, String initVendorData) {
 
-        int mustHostId = 0;
+        long mustHostId = 0;
 
         StorageEntity storage = this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, storageId);
         if (Objects.equals(storage.getType(), Constant.StorageType.LOCAL)) {
@@ -136,12 +136,12 @@ public class GuestService extends AbstractService {
                 .share(scheme.getShare())
                 .memory(scheme.getMemory())
                 .cdRoom(isoTemplateId)
-                .hostId(0)
+                .hostId(0L)
                 .bindHostId(bindHostId)
-                .lastHostId(0)
+                .lastHostId(0L)
                 .schemeId(schemeId)
                 .guestIp("")
-                .otherId(0)
+                .otherId(0L)
                 .arch(arch)
                 .networkId(networkId)
                 .bindHostId(bindHostId)
@@ -190,7 +190,7 @@ public class GuestService extends AbstractService {
         return guest;
     }
 
-    private void createGuest(int hostId, int diskTemplateId, String deviceType, String volumeType, long size, GuestEntity guest, StorageEntity storage) {
+    private void createGuest(long hostId, long diskTemplateId, String deviceType, String volumeType, long size, GuestEntity guest, StorageEntity storage) {
         VolumeEntity volume = createGuestVolume(diskTemplateId, deviceType, volumeType, size, guest, storage);
         BaseOperateParam operateParam = CreateGuestOperate.builder()
                 .guestId(guest.getGuestId())
@@ -205,7 +205,7 @@ public class GuestService extends AbstractService {
         NotifyContextHolderUtil.append(NotifyData.<Void>builder().id(guest.getNetworkId()).type(Constant.NotifyType.UPDATE_DNS).build());
     }
 
-    private VolumeEntity createGuestVolume(int diskTemplateId, String deviceDriver, String volumeType, long size, GuestEntity guest, StorageEntity storage) {
+    private VolumeEntity createGuestVolume(long diskTemplateId, String deviceDriver, String volumeType, long size, GuestEntity guest, StorageEntity storage) {
         String volumeName = NameUtil.generateVolumeName();
         VolumeEntity volume = VolumeEntity.builder()
                 .description("ROOT-" + guest.getGuestId())
@@ -218,7 +218,7 @@ public class GuestService extends AbstractService {
                 .templateId(diskTemplateId)
                 .allocation(0L)
                 .capacity(size)
-                .guestId(0)
+                .guestId(0L)
                 .guestId(guest.getGuestId())
                 .deviceDriver(deviceDriver)
                 .status(Constant.VolumeStatus.CREATING)
@@ -231,8 +231,8 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity reInstall(int guestId, String deviceDriver, int systemCategory, int bootstrapType, int isoTemplateId, int diskTemplateId, int volumeId,
-                                 int storageId, long size) {
+    public GuestEntity reInstall(long guestId, String deviceDriver, int systemCategory, int bootstrapType, long isoTemplateId, long diskTemplateId, long volumeId,
+                                 long storageId, long size) {
 
         if (isoTemplateId <= 0 && diskTemplateId <= 0 && volumeId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择系统来源");
@@ -247,7 +247,7 @@ public class GuestService extends AbstractService {
         guest.setBootstrapType(bootstrapType);
 
         VolumeEntity volume = this.volumeDao.findByGuestIdAndDevice(guestId, 0);
-        volume.setGuestId(0);
+        volume.setGuestId(0L);
         this.volumeDao.update(volume);
         StorageEntity storage = this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, storageId);
         String volumeType = getVolumeType(storage);
@@ -291,9 +291,9 @@ public class GuestService extends AbstractService {
         return guest;
     }
 
-    public List<GuestEntity> batchStart(List<Integer> guestIds) {
+    public List<GuestEntity> batchStart(List<Long> guestIds) {
         List<GuestEntity> models = new ArrayList<>(guestIds.size());
-        for (Integer guestId : guestIds) {
+        for (Long guestId : guestIds) {
             try {
                 GuestEntity entity = this.start(guestId, 0);
                 models.add(entity);
@@ -305,9 +305,9 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public List<GuestEntity> batchStop(List<Integer> guestIds, boolean isForce) {
+    public List<GuestEntity> batchStop(List<Long> guestIds, boolean isForce) {
         List<GuestEntity> models = new ArrayList<>(guestIds.size());
-        for (Integer guestId : guestIds) {
+        for (Long guestId : guestIds) {
             try {
                 GuestEntity entity = this.shutdown(guestId, isForce);
                 models.add(entity);
@@ -320,20 +320,20 @@ public class GuestService extends AbstractService {
 
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity start(int guestId, int hostId) {
+    public GuestEntity start(long guestId, long hostId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest.getType() == Constant.GuestType.USER) {
             this.checkSystemComponentComplete(guest.getNetworkId());
         }
         switch (guest.getStatus()) {
             case Constant.GuestStatus.STOP:
-                int allowHostId = guest.getBindHostId();
+                long allowHostId = guest.getBindHostId();
                 if (hostId == 0) {
                     hostId = allowHostId;
                 } else if (hostId != allowHostId && allowHostId > 0) {
                     throw new CodeException(ErrorCode.GUEST_BIND_OTHER_HOST, "该宿主机已经绑定了启动主机ID：" + allowHostId);
                 }
-                guest.setHostId(0);
+                guest.setHostId(0L);
                 guest.setStatus(Constant.GuestStatus.STARTING);
                 this.guestDao.update(guest);
                 this.allocateService.initHostAllocate();
@@ -356,7 +356,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity reboot(int guestId) {
+    public GuestEntity reboot(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         switch (guest.getStatus()) {
             case Constant.GuestStatus.STARTING:
@@ -376,7 +376,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity migrate(int guestId, int hostId) {
+    public GuestEntity migrate(long guestId, long hostId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest.getStatus() == Constant.GuestStatus.RUNNING) {
             if (hostId == guest.getHostId()) {
@@ -399,7 +399,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity shutdown(int guestId, boolean force) {
+    public GuestEntity shutdown(long guestId, boolean force) {
         GuestEntity guest = this.guestDao.findById(guestId);
         switch (guest.getStatus()) {
             case Constant.GuestStatus.STARTING:
@@ -424,7 +424,7 @@ public class GuestService extends AbstractService {
 
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity attachCdRoom(int guestId, int templateId) {
+    public GuestEntity attachCdRoom(long guestId, long templateId) {
         if (templateId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择光盘");
         }
@@ -442,7 +442,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public VolumeEntity modifyGuestDiskDeviceType(int guestId, int deviceId, String deviceDriver) {
+    public VolumeEntity modifyGuestDiskDeviceType(long guestId, int deviceId, String deviceDriver) {
         VolumeEntity volume = this.volumeDao.findByGuestIdAndDevice(guestId, deviceId);
         if (volume == null) {
             throw new CodeException(ErrorCode.GUEST_VOLUME_NOT_ATTACH_ERROR, "选择的磁盘没有挂载");
@@ -454,9 +454,9 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity detachCdRoom(int guestId) {
+    public GuestEntity detachCdRoom(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
-        guest.setCdRoom(0);
+        guest.setCdRoom(0L);
         this.guestDao.update(guest);
         BaseOperateParam operateParam = ChangeGuestCdRoomOperate.builder().guestId(guestId).cdRoom(0)
                 .id(UUID.randomUUID().toString())
@@ -467,7 +467,7 @@ public class GuestService extends AbstractService {
 
     }
 
-    public VolumeEntity bindHostDevice(int guestId, String device, String description, String devicePath, String diskDriver, String diskFormat) {
+    public VolumeEntity bindHostDevice(long guestId, String device, String description, String devicePath, String diskDriver, String diskFormat) {
         if (StringUtils.isEmpty(description)) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入设备描述信息");
         }
@@ -488,8 +488,8 @@ public class GuestService extends AbstractService {
         int deviceId = allocateGuestDiskDeviceId(guestId);
         String volumeName = NameUtil.generateVolumeName();
         VolumeEntity volume = VolumeEntity.builder()
-                .storageId(0)
-                .templateId(0)
+                .storageId(0L)
+                .templateId(0L)
                 .hostId(guest.getBindHostId())
                 .description(description)
                 .name(volumeName)
@@ -515,14 +515,14 @@ public class GuestService extends AbstractService {
         return volume;
     }
 
-    public VolumeEntity createDisk(int guestId, String diskDriver, String description, int storageId, long volumeSize) {
+    public VolumeEntity createDisk(long guestId, String diskDriver, String description, long storageId, long volumeSize) {
         if (StringUtils.isEmpty(description)) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入磁盘描述信息");
         }
         GuestEntity guest = this.guestDao.findById(guestId);
         StorageEntity storage = this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, storageId);
         String volumeType = getVolumeType(storage);
-        int bindHostId = guest.getBindHostId();
+        long bindHostId = guest.getBindHostId();
         if (bindHostId > 0 && storage.getHostId() > 0 && bindHostId != storage.getHostId()) {
             throw new CodeException(ErrorCode.GUEST_BIND_OTHER_HOST, "当前主机无法挂载其他主机的本地磁盘");
         }
@@ -530,7 +530,7 @@ public class GuestService extends AbstractService {
         String volumeName = NameUtil.generateVolumeName();
         VolumeEntity volume = VolumeEntity.builder()
                 .storageId(storage.getStorageId())
-                .templateId(0)
+                .templateId(0L)
                 .hostId(storage.getHostId())
                 .description(description)
                 .name(volumeName)
@@ -557,7 +557,7 @@ public class GuestService extends AbstractService {
     }
 
 
-    private int allocateGuestDiskDeviceId(int guestId) {
+    private int allocateGuestDiskDeviceId(long guestId) {
         List<VolumeEntity> volumes = this.volumeDao.listByGuestId(guestId);
         List<Integer> gustDiskDeviceIds = volumes.stream().map(VolumeEntity::getDeviceId).collect(Collectors.toList());
         int deviceId = 0;
@@ -568,14 +568,14 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public AttachVolumeInfo attachDisk(int guestId, int volumeId, String deviceDriver) {
+    public AttachVolumeInfo attachDisk(long guestId, long volumeId, String deviceDriver) {
         if (volumeId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择需要挂载的磁盘");
         }
         GuestEntity guest = this.guestDao.findById(guestId);
         VolumeEntity volume = this.volumeDao.findById(volumeId);
         if (volume.getHostId() > 0) {
-            int allowHostId = guest.getBindHostId();
+            long allowHostId = guest.getBindHostId();
             if (allowHostId > 0 && allowHostId != volume.getHostId()) {
                 throw new CodeException(ErrorCode.GUEST_BIND_OTHER_HOST, "当前主机无法挂载其他主机的本地磁盘");
             }
@@ -604,7 +604,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity detachDisk(int guestId, int volumeId) {
+    public GuestEntity detachDisk(long guestId, long volumeId) {
         if (volumeId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择需要卸载的磁盘");
         }
@@ -616,7 +616,7 @@ public class GuestService extends AbstractService {
         if (volume.getGuestId() != guestId) {
             throw new CodeException(ErrorCode.GUEST_VOLUME_NOT_ATTACH_ERROR, "当前磁盘未挂载");
         }
-        volume.setGuestId(0);
+        volume.setGuestId(0L);
         this.volumeDao.update(volume);
         BaseOperateParam operateParam = ChangeGuestDiskOperate.builder()
                 .deviceId(volume.getDeviceId()).deviceBus(volume.getDeviceDriver()).attach(false).volumeId(volume.getVolumeId()).guestId(guestId)
@@ -630,7 +630,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public AttachNicInfo attachNetwork(int guestId, int networkId, String driveType) {
+    public AttachNicInfo attachNetwork(long guestId, long networkId, String driveType) {
         if (networkId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择需要挂载的网络");
         }
@@ -664,7 +664,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity detachNetwork(int guestId, int guestNetworkId) {
+    public GuestEntity detachNetwork(long guestId, long guestNetworkId) {
         if (guestNetworkId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择需要卸载的网卡");
         }
@@ -684,7 +684,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity destroyGuest(int guestId) {
+    public GuestEntity destroyGuest(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest == null) {
             throw new CodeException(ErrorCode.GUEST_NOT_FOUND, "客户机不存在");
@@ -713,7 +713,7 @@ public class GuestService extends AbstractService {
         return guest;
     }
 
-    public GraphicsModel getGuestGraphics(int guestId) {
+    public GraphicsModel getGuestGraphics(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         if (guest == null) {
             throw new CodeException(ErrorCode.GUEST_NOT_FOUND, "虚拟机不存在");
@@ -746,7 +746,7 @@ public class GuestService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestEntity modifyGuest(int guestId, int systemCategory, int bootstrapType, int groupId, String description, int schemeId) {
+    public GuestEntity modifyGuest(long guestId, int systemCategory, int bootstrapType, long groupId, String description, long schemeId) {
         if (StringUtils.isEmpty(description)) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入合法的描述信息");
         }
@@ -774,7 +774,7 @@ public class GuestService extends AbstractService {
         }
     }
 
-    public List<GuestEntity> selectByIds(List<Integer> guestIds) {
+    public List<GuestEntity> selectByIds(List<Long> guestIds) {
         return this.guestDao.selectByIds(guestIds);
     }
 

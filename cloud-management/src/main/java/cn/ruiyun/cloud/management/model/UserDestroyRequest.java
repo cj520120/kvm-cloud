@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class UserDestroyRequest {
-    private int userId;
+    private long userId;
 
     public void validate() {
         if (userId <= 0) {

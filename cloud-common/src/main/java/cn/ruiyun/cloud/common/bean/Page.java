@@ -22,19 +22,19 @@ public class Page<T> implements Serializable {
     /**
      * 当前第几页
      */
-    private int page;
+    private long page;
     /**
      * 一页显示多少条记录
      */
-    private int pageSize;
+    private long pageSize;
     /**
      * 总记录数
      */
-    private int total;
+    private long total;
     /**
      * 总页数
      */
-    private int pageCount;
+    private long pageCount;
     /**
      * 当前页的记录
      */
@@ -42,20 +42,20 @@ public class Page<T> implements Serializable {
     /**
      * 起始位置
      */
-    private int index;
+    private long index;
     /**
      * 长度
      */
-    private int length;
+    private long length;
 
-    public static <T> Page<T> create(int total, int index, int length) {
-        int nPageCount;
+    public static <T> Page<T> create(long total, long index, long length) {
+        long nPageCount;
         if (total % length == 0) {
             nPageCount = total / length;
         } else {
             nPageCount = total / length + 1;
         }
-        int page = Math.max((index / length) + 1, 0);
+        long page = Math.max((index / length) + 1, 0);
         return Page.<T>builder().page(page).index(index).length(length).pageCount(nPageCount).pageSize(length).total(total).build();
     }
 

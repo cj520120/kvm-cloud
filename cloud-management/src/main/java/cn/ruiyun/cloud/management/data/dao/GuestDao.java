@@ -17,15 +17,15 @@ public class GuestDao {
     @Autowired
     private GuestMapper mapper;
 
-    public GuestEntity findById(int id) {
+    public GuestEntity findById(long id) {
         return mapper.selectById(id);
     }
 
-    public List<GuestEntity> findByIds(List<Integer> ids) {
+    public List<GuestEntity> findByIds(List<Long> ids) {
         return mapper.selectBatchIds(ids);
     }
 
-    public List<GuestEntity> listByNetworkId(int networkId) {
+    public List<GuestEntity> listByNetworkId(long networkId) {
         QueryWrapper<GuestEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(GuestEntity.NETWORK_ID, networkId);
         return mapper.selectList(wrapper);
@@ -35,7 +35,7 @@ public class GuestDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<GuestEntity> search(Integer guestType, Integer groupId, Integer networkId, Integer hostId, Integer schemeId, Integer status, String keyword, int no, int size) {
+    public Page<GuestEntity> search(Long guestType, Long groupId, Long networkId, Long hostId, Long schemeId, Integer status, String keyword, long no, long size) {
         QueryWrapper<GuestEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(groupId != null, GuestEntity.GROUP_ID, groupId);
         queryWrapper.eq(hostId != null, GuestEntity.HOST_ID, hostId);
@@ -51,8 +51,8 @@ public class GuestDao {
                         .or().like(GuestEntity.GUEST_DESCRIPTION, condition);
             });
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
+        long nOffset = (no - 1) * size;
         queryWrapper.last("limit " + nOffset + ", " + size);
         List<GuestEntity> guestList = this.mapper.selectList(queryWrapper);
         Page<GuestEntity> page = Page.create(nCount, nOffset, size);
@@ -60,19 +60,19 @@ public class GuestDao {
         return page;
     }
 
-    public List<GuestEntity> listComponentGuest(int componentId) {
+    public List<GuestEntity> listComponentGuest(long componentId) {
         QueryWrapper<GuestEntity> wrapper = new QueryWrapper<GuestEntity>().eq(GuestEntity.OTHER_ID, componentId).eq(GuestEntity.GUEST_TYPE, Constant.GuestType.COMPONENT);
         return mapper.selectList(wrapper);
     }
 
-    public int countByHostId(int hostId) {
+    public long countByHostId(long hostId) {
         QueryWrapper<GuestEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(GuestEntity.BIND_HOST_ID, hostId);
         wrapper.or().eq(GuestEntity.HOST_ID, hostId);
         return Math.toIntExact(mapper.selectCount(wrapper));
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -85,20 +85,20 @@ public class GuestDao {
         return entity;
     }
 
-    public List<GuestEntity> listRunningByHostId(int hostId) {
+    public List<GuestEntity> listRunningByHostId(long hostId) {
         QueryWrapper<GuestEntity> wrapper = new QueryWrapper<>();
         wrapper.or().eq(GuestEntity.HOST_ID, hostId);
         return mapper.selectList(wrapper);
     }
 
-    public List<GuestEntity> selectByIds(List<Integer> guestIds) {
+    public List<GuestEntity> selectByIds(List<Long> guestIds) {
         if (ObjectUtils.isEmpty(guestIds)) {
             return new ArrayList<>();
         }
         return mapper.selectBatchIds(guestIds);
     }
 
-    public void detachCdByTemplateId(Integer templateId) {
+    public void detachCdByTemplateId(Long templateId) {
         mapper.detachCdByTemplateId(templateId);
     }
 
@@ -108,7 +108,7 @@ public class GuestDao {
         return mapper.selectList(wrapper);
     }
 
-    public List<GuestEntity> listByHostId(int hostId) {
+    public List<GuestEntity> listByHostId(long hostId) {
         QueryWrapper<GuestEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(GuestEntity.HOST_ID, hostId);
         return mapper.selectList(wrapper);

@@ -32,7 +32,7 @@ import java.util.UUID;
 @Component
 public class ComponentConnectionAction implements WsAction<MapData> {
 
-    private static final int COMPONENT_STATUS_SUCCESS = 0;
+    private static final long COMPONENT_STATUS_SUCCESS = 0;
     @Autowired
     private NetworkService networkService;
     @Autowired
@@ -43,7 +43,7 @@ public class ComponentConnectionAction implements WsAction<MapData> {
     @Override
     public void doAction(Client webSocket, WsMessage<MapData> msg) throws IOException {
         Map<String, Object> params = msg.getData();
-        int networkId = NumberUtil.parseInt(params.getOrDefault("networkId", "0").toString());
+        long networkId = NumberUtil.parseInt(params.getOrDefault("networkId", "0").toString());
         NetworkEntity network = this.networkService.getNetworkInfo(networkId);
         String sign = params.remove("sign").toString();
         if (SecurityUtil.signature(params, network.getSecret()).equals(sign)) {
@@ -84,7 +84,7 @@ public class ComponentConnectionAction implements WsAction<MapData> {
 
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.COMPONENT_CONNECT;
     }
 }

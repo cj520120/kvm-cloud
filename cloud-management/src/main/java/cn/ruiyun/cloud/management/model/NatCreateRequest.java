@@ -13,11 +13,11 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NatCreateRequest {
-    private int componentId;
-    private int localPort;
+    private long componentId;
+    private long localPort;
     private String protocol;
     private String remoteIp;
-    private int remotePort;
+    private long remotePort;
 
     public void validate() {
         if (componentId <= 0) {

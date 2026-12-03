@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SshModifyRequest {
-    private int id;
+    private long id;
     private String name;
 
     public void validate() {

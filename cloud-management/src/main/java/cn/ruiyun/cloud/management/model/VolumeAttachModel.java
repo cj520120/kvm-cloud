@@ -13,8 +13,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class VolumeAttachModel {
-    private int guestDiskId;
-    private int guestId;
+    private long guestDiskId;
+    private long guestId;
     private int deviceId;
     private String deviceBus;
 }

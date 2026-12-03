@@ -42,13 +42,13 @@ public class SchemeService extends AbstractService {
         if (threads < 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入合法的Threads");
         }
-        int coreCpu = sockets * cores * threads;
+        long coreCpu = sockets * cores * threads;
         if (coreCpu != 0 && cpu != coreCpu) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "Cpu架构设置不正确,sockets、core、threads 参数相乘需要等于Cpu数量");
         }
     }
 
-    public SchemeEntity getSchemeInfo(int schemeId) {
+    public SchemeEntity getSchemeInfo(long schemeId) {
         SchemeEntity entity = this.schemeDao.findById(schemeId);
         if (entity == null) {
             throw new CodeException(ErrorCode.SCHEME_NOT_FOUND, "计算方案不存在");
@@ -61,7 +61,7 @@ public class SchemeService extends AbstractService {
         return list;
     }
 
-    public Page<SchemeEntity> search(String keyword, int no, int size) {
+    public Page<SchemeEntity> search(String keyword, long no, long size) {
         Page<SchemeEntity> page = this.schemeDao.search(keyword, no, size);
         return page;
     }
@@ -77,7 +77,7 @@ public class SchemeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public SchemeEntity updateScheme(int schemeId, String name, int cpu, long memory, int share, int sockets, int cores, int threads) {
+    public SchemeEntity updateScheme(long schemeId, String name, int cpu, long memory, int share, int sockets, int cores, int threads) {
         verifySchemeParam(name, cpu, memory, share, sockets, cores, threads);
         SchemeEntity entity = this.schemeDao.findById(schemeId);
         if (entity == null) {
@@ -96,13 +96,13 @@ public class SchemeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void destroyScheme(int schemeId) {
+    public void destroyScheme(long schemeId) {
         this.schemeDao.deleteById(schemeId);
         NotifyContextHolderUtil.append(NotifyData.<Void>builder().id(schemeId).type(Constant.NotifyType.UPDATE_SCHEME).build());
 
     }
 
-    public List<SchemeEntity> listSchemeByIds(List<Integer> schemeIds) {
+    public List<SchemeEntity> listSchemeByIds(List<Long> schemeIds) {
         return this.schemeDao.listByIds(schemeIds);
     }
 }

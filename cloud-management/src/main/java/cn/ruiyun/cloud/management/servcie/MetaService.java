@@ -31,7 +31,7 @@ public class MetaService extends AbstractService {
     private PluginRegistry<VendorDataService, GuestEntity> vendorDataPluginRegistry;
 
 
-    public MetaData loadAllGuestMetaData(int networkId, String ip) {
+    public MetaData loadAllGuestMetaData(long networkId, String ip) {
         do {
             GuestEntity guest = getRequestGuest(networkId, ip);
             if (guest == null) {
@@ -46,7 +46,7 @@ public class MetaService extends AbstractService {
         return null;
     }
 
-    public String listMetaDataKeys(int networkId, String ip) {
+    public String listMetaDataKeys(long networkId, String ip) {
         StringBuilder data = new StringBuilder();
         do {
             GuestEntity guest = getRequestGuest(networkId, ip);
@@ -63,7 +63,7 @@ public class MetaService extends AbstractService {
         return data.toString();
     }
 
-    public String findMetaDataByKey(String key, int networkId, String ip) {
+    public String findMetaDataByKey(String key, long networkId, String ip) {
         StringBuilder data = new StringBuilder();
         do {
             GuestNetworkEntity guestNetwork = guestNetworkDao.findByIp(networkId, ip);
@@ -90,7 +90,7 @@ public class MetaService extends AbstractService {
         return data.toString();
     }
 
-    public List<MetaData> findGuestVendorData(int networkId, String ip) {
+    public List<MetaData> findGuestVendorData(long networkId, String ip) {
         List<MetaData> metaDataList = new ArrayList<>();
         do {
             GuestEntity guest = getRequestGuest(networkId, ip);
@@ -108,7 +108,7 @@ public class MetaService extends AbstractService {
         return metaDataList;
     }
 
-    public List<MetaData> findGuestUserData(int networkId, String ip) {
+    public List<MetaData> findGuestUserData(long networkId, String ip) {
         List<MetaData> metaDataList = new ArrayList<>();
         do {
             GuestEntity guest = getRequestGuest(networkId, ip);
@@ -126,7 +126,7 @@ public class MetaService extends AbstractService {
         return metaDataList;
     }
 
-    private GuestEntity getRequestGuest(int networkId, String ip) {
+    private GuestEntity getRequestGuest(long networkId, String ip) {
         GuestNetworkEntity guestNetwork = guestNetworkDao.findByIp(networkId, ip);
         if (guestNetwork == null) {
             return null;

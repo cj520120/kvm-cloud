@@ -41,7 +41,7 @@ public class NetworkEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = NETWORK_ID)
-    private Integer networkId;
+    private Long networkId;
     @TableField(NETWORK_POOL_ID)
     private String poolId;
     @TableField(NETWORK_NAME)
@@ -69,13 +69,13 @@ public class NetworkEntity {
     @TableField(NETWORK_STATUS)
     private Integer status;
     @TableField(NETWORK_VLAN_ID)
-    private Integer vlanId;
+    private Long vlanId;
     @TableField(NETWORK_SECRET)
     private String secret;
     @TableField(NETWORK_DOMAIN)
     private String domain;
     @TableField(NETWORK_BASIC_NETWORK_ID)
-    private Integer basicNetworkId;
+    private Long basicNetworkId;
     @TableField(CREATE_TIME)
     private Date createTime;
 }

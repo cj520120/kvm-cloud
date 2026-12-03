@@ -36,7 +36,7 @@ public class StorageEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = STORAGE_ID)
-    private Integer storageId;
+    private Long storageId;
     @TableField(STORAGE_DESCRIPTION)
     private String description;
     @TableField(STORAGE_NAME)
@@ -44,9 +44,9 @@ public class StorageEntity {
     @TableField(STORAGE_TYPE)
     private String type;
     @TableField(STORAGE_PARENT_ID)
-    private Integer parentId;
+    private Long parentId;
     @TableField(STORAGE_HOST_ID)
-    private Integer hostId;
+    private Long hostId;
     @TableField(STORAGE_PARM)
     private String param;
     @TableField(STORAGE_MOUNT_PATH)

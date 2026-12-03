@@ -32,25 +32,25 @@ public class StorageController extends BaseController {
     }
 
     @GetMapping("/api/storage/search")
-    public ResultUtil<Page<SimpleStorageModel>> search(@RequestParam(value = "type", required = false) Integer storageType,
-                                                       @RequestParam(value = "status", required = false) Integer storageStatus,
+    public ResultUtil<Page<SimpleStorageModel>> search(@RequestParam(value = "type", required = false) String storageType,
+                                                       @RequestParam(value = "status", required = false) Long storageStatus,
                                                        @RequestParam(value = "keyword", required = false) String keyword,
-                                                       @RequestParam("no") int no,
-                                                       @RequestParam("size") int size) {
+                                                       @RequestParam("no") long no,
+                                                       @RequestParam("size") long size) {
         Page<StorageEntity> page = storageService.search(storageType, storageStatus, keyword, no, size);
 
         return ResultUtil.success(Page.convert(page, source -> BeanConverter.convert(source, SimpleStorageModel.class)));
     }
 
     @GetMapping("/api/storage/children")
-    public ResultUtil<List<StorageModel>> listChildrenStorage(@RequestParam(value = "storageId") Integer storageId) {
+    public ResultUtil<List<StorageModel>> listChildrenStorage(@RequestParam(value = "storageId") Long storageId) {
         List<StorageEntity> childrenStorages = storageService.listChildrenStorage(storageId);
 
         return ResultUtil.success(this.convertService.initStorageModel(childrenStorages));
     }
 
     @GetMapping("/api/storage/info")
-    public ResultUtil<StorageModel> getStorageInfo(@RequestParam("storageId") int storageId) {
+    public ResultUtil<StorageModel> getStorageInfo(@RequestParam("storageId") long storageId) {
         StorageEntity storage = storageService.getStorageInfo(storageId);
         return ResultUtil.success(this.convertService.initStorageModel(storage));
     }

@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NatDestroyRequest {
-    private int natId;
+    private long natId;
 
     public void validate() {
         if (natId <= 0) {

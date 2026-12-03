@@ -18,7 +18,7 @@ public abstract class BaseInitialization implements ComponentInitialization {
     protected ConfigService configService;
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return 100;
     }
 }

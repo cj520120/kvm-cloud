@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @Data
 public class MemSshInfo {
-    private int id;
+    private long id;
     private String name;
     private String publicKey;
     private String privateKey;

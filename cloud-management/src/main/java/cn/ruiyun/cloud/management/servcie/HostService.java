@@ -31,12 +31,12 @@ public class HostService extends AbstractHostStorageService {
         return hostList;
     }
 
-    public Page<HostEntity> search(String keyword, int no, int size) {
+    public Page<HostEntity> search(String keyword, long no, long size) {
         Page<HostEntity> page = this.hostDao.search(keyword, no, size);
         return page;
     }
 
-    public HostEntity getHostInfo(int hostId) {
+    public HostEntity getHostInfo(long hostId) {
         HostEntity host = this.hostDao.findById(hostId);
         if (host == null) {
             throw new CodeException(ErrorCode.HOST_NOT_FOUND, "主机不存在");
@@ -60,7 +60,7 @@ public class HostService extends AbstractHostStorageService {
         return host;
     }
 
-    public HostEntity createHost(String name, String ip, String uri, String nic, int role) {
+    public HostEntity createHost(String name, String ip, String uri, String nic, long role) {
         if (StringUtils.isEmpty(name)) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入主机名称");
         }
@@ -86,8 +86,8 @@ public class HostService extends AbstractHostStorageService {
                 .clientSecret(clientSecret)
                 .totalMemory(0L)
                 .allocationMemory(0L)
-                .totalCpu(0)
-                .allocationCpu(0)
+                .totalCpu(0L)
+                .allocationCpu(0L)
                 .sockets(0)
                 .threads(0)
                 .cores(0)
@@ -103,7 +103,7 @@ public class HostService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public HostEntity registerHost(int hostId) {
+    public HostEntity registerHost(long hostId) {
         HostEntity host = this.getHostInfo(hostId);
         host.setStatus(Constant.HostStatus.REGISTER);
         if (StringUtils.isEmpty(host.getClientId())) {
@@ -123,7 +123,7 @@ public class HostService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public HostEntity maintenanceHost(int hostId) {
+    public HostEntity maintenanceHost(long hostId) {
         HostEntity host = this.hostDao.findById(hostId);
         if (host == null) {
             throw new CodeException(ErrorCode.HOST_NOT_FOUND, "主机不存在");
@@ -137,7 +137,7 @@ public class HostService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public HostEntity updateHostRole(int hostId, int role) {
+    public HostEntity updateHostRole(long hostId, long role) {
         HostEntity host = this.hostDao.findById(hostId);
         if (host == null) {
             throw new CodeException(ErrorCode.HOST_NOT_FOUND, "主机不存在");
@@ -151,7 +151,7 @@ public class HostService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void destroyHost(int hostId) {
+    public void destroyHost(long hostId) {
         HostEntity host = this.hostDao.findById(hostId);
         if (this.guestDao.countByHostId(hostId) > 0) {
             throw new CodeException(ErrorCode.SERVER_ERROR, "当前主机有运行的虚拟机或有绑定的虚拟机，请先停止或删除虚拟机后再进行操作");
@@ -169,7 +169,7 @@ public class HostService extends AbstractHostStorageService {
 
     }
 
-    public List<HostEntity> listHostByIds(List<Integer> hostIds) {
+    public List<HostEntity> listHostByIds(List<Long> hostIds) {
         return this.hostDao.listByIds(hostIds);
     }
 

@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VolumeMigrateRequest {
-    private int sourceVolumeId;
-    private int storageId;
+    private long sourceVolumeId;
+    private long storageId;
 
     public void validate() {
         if (sourceVolumeId <= 0) {

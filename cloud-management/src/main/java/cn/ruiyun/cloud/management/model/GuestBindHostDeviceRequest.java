@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestBindHostDeviceRequest {
-    private int guestId;
+    private long guestId;
     private String deviceType;
     private String diskFormat;
     private String diskDriver;

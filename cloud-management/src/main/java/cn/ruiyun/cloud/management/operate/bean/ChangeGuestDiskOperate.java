@@ -17,8 +17,8 @@ import lombok.experimental.SuperBuilder;
 public class ChangeGuestDiskOperate extends BaseOperateParam {
     private int deviceId;
     private String deviceBus;
-    private int volumeId;
-    private int guestId;
+    private long volumeId;
+    private long guestId;
     private boolean attach;
 
     @Override

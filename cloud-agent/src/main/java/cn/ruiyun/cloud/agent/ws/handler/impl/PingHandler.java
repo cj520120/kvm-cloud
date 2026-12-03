@@ -17,7 +17,7 @@ public class PingHandler implements PacketHandler {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.PING;
     }
 

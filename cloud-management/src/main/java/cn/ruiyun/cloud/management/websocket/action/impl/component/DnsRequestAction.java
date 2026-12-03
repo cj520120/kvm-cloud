@@ -43,7 +43,7 @@ public class DnsRequestAction implements WsAction<MapData> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.COMPONENT_DNS_REQUEST;
     }
 }

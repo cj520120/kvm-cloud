@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class HostRegisterRequest {
-    private int hostId;
+    private long hostId;
 
     public void validate() {
         if (hostId <= 0) {

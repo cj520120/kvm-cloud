@@ -29,7 +29,7 @@ public class ClearUnlinkComponentGuestRunner extends AbstractRunner {
             return;
         }
         List<ComponentEntity> componentList = this.componentService.listAllComponent();
-        Set<Integer> componentIdSet = componentList.stream().map(ComponentEntity::getComponentId).collect(Collectors.toSet());
+        Set<Long> componentIdSet = componentList.stream().map(ComponentEntity::getComponentId).collect(Collectors.toSet());
         for (GuestEntity systemGuest : systemGuestList) {
 
             if (!componentIdSet.contains(systemGuest.getOtherId())) {

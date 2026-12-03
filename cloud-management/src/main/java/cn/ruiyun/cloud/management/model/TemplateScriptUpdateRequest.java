@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TemplateScriptUpdateRequest {
-    private int templateId;
+    private long templateId;
     private String localCloudCfg;
     private String vendorData;
     private int cloudWaitFlag;

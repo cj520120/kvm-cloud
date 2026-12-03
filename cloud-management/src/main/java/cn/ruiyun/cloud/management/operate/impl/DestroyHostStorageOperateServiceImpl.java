@@ -61,7 +61,7 @@ public class DestroyHostStorageOperateServiceImpl extends AbstractOperateService
     @Override
     public void onFinish(DestroyHostStorageOperate param, ResultUtil<Void> resultUtil) {
         if (resultUtil.getCode() == ErrorCode.SUCCESS) {
-            List<Integer> hostIds = new ArrayList<>(param.getNextHostIds());
+            List<Long> hostIds = new ArrayList<>(param.getNextHostIds());
             if (!hostIds.isEmpty()) {
                 hostIds.remove(0);
             }

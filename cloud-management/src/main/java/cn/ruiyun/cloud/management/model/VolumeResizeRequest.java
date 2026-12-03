@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VolumeResizeRequest {
-    private int volumeId;
+    private long volumeId;
     private long size;
 
     public void validate() {

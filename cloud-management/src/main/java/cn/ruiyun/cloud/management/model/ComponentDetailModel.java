@@ -15,10 +15,10 @@ import java.util.Date;
 @NoArgsConstructor
 @Builder
 public class ComponentDetailModel {
-    private Integer componentId;
+    private Long componentId;
     private Integer componentType;
     private String componentVip;
     private String basicComponentVip;
-    private Integer networkId;
+    private Long networkId;
     private Date createTime;
 }

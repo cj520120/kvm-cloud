@@ -29,8 +29,8 @@ public class NetworkCreateRequest {
     private String domain;
     private int type;
     private int bridgeType;
-    private int vlanId;
-    private int basicNetworkId;
+    private long vlanId;
+    private long basicNetworkId;
 
     public void validate() {
         if (StringUtils.isEmpty(name)) {

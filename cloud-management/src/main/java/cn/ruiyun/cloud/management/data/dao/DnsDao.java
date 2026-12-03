@@ -15,7 +15,7 @@ public class DnsDao {
     @Autowired
     private DnsMapper mapper;
 
-    public DnsEntity findById(int id) {
+    public DnsEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -23,11 +23,11 @@ public class DnsDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public List<DnsEntity> listByNetworkId(int networkId) {
+    public List<DnsEntity> listByNetworkId(long networkId) {
         return mapper.selectList(new QueryWrapper<DnsEntity>().eq(DnsEntity.NETWORK_ID, networkId));
     }
 
-    public Page<DnsEntity> search(int networkId, String keyword, int no, int size) {
+    public Page<DnsEntity> search(long networkId, String keyword, long no, long size) {
         QueryWrapper<DnsEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(DnsEntity.NETWORK_ID, networkId);
         if (!ObjectUtils.isEmpty(keyword)) {
@@ -38,8 +38,8 @@ public class DnsDao {
                         .or().like(DnsEntity.DNS_DOMAIN, condition);
             });
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
+        long nOffset = (no - 1) * size;
         queryWrapper.last("limit " + nOffset + ", " + size);
         List<DnsEntity> list = this.mapper.selectList(queryWrapper);
         Page<DnsEntity> page = Page.create(nCount, nOffset, size);
@@ -47,7 +47,7 @@ public class DnsDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -60,7 +60,7 @@ public class DnsDao {
         return entity;
     }
 
-    public void deleteByNetworkId(int networkId) {
+    public void deleteByNetworkId(long networkId) {
         mapper.delete(new QueryWrapper<DnsEntity>().eq(DnsEntity.NETWORK_ID, networkId));
     }
 }

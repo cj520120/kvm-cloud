@@ -29,7 +29,7 @@ public class RouteFinishInitialization extends BaseInitialization {
     }
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return 100;
     }
 }

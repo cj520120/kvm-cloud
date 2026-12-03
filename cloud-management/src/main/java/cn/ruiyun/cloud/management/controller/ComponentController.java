@@ -30,7 +30,7 @@ public class ComponentController extends BaseController {
     private GuestService guestService;
 
     @GetMapping("/api/component/all")
-    public ResultUtil<List<ComponentDetailModel>> listNetworkComponent(@RequestParam("networkId") int networkId) {
+    public ResultUtil<List<ComponentDetailModel>> listNetworkComponent(@RequestParam("networkId") long networkId) {
         List<ComponentEntity> entityList = this.networkService.listNetworkComponent(networkId);
         List<ComponentDetailModel> list = new ArrayList<>();
         for (ComponentEntity componentEntity : entityList) {
@@ -57,17 +57,17 @@ public class ComponentController extends BaseController {
     }
 
     @GetMapping("/api/component/guest")
-    public ResultUtil<List<GuestModel>> listSystemGuests(@RequestParam("componentId") int componentId) {
+    public ResultUtil<List<GuestModel>> listSystemGuests(@RequestParam("componentId") long componentId) {
         List<GuestEntity> guests = this.guestService.listSystemGuests(componentId);
         return ResultUtil.success(this.convertService.initGuestList(guests));
     }
 
     @LoginRequire
     @GetMapping("/api/component/route/search")
-    public ResultUtil<Page<RouteStrategyModel>> search(@RequestParam("componentId") int componentId,
+    public ResultUtil<Page<RouteStrategyModel>> search(@RequestParam("componentId") long componentId,
                                                        @RequestParam(value = "keyword", required = false) String keyword,
-                                                       @RequestParam("no") int no,
-                                                       @RequestParam("size") int size) {
+                                                       @RequestParam("no") long no,
+                                                       @RequestParam("size") long size) {
         Page<RouteStrategyEntity> page = this.componentService.searchRouteStrategy(componentId, keyword, no, size);
         Page<RouteStrategyModel> pageModel = Page.convert(page, this.convertService::initRouteStrategy);
         return ResultUtil.success(pageModel);
@@ -75,7 +75,7 @@ public class ComponentController extends BaseController {
 
 
     @GetMapping("/api/component/route")
-    public ResultUtil<List<RouteStrategyModel>> listComponentRoutes(@RequestParam("componentId") int componentId) {
+    public ResultUtil<List<RouteStrategyModel>> listComponentRoutes(@RequestParam("componentId") long componentId) {
         List<RouteStrategyEntity> routes = this.componentService.listRouteStrategyByComponentId(componentId);
         return ResultUtil.success(this.convertService.initRouteStrategy(routes));
     }

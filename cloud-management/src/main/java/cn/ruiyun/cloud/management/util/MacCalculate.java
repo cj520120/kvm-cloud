@@ -31,7 +31,7 @@ public class MacCalculate {
     private static String getRandomMacAddressPart() {
         String baseMacSeed = "0123456789ABCDEF";
         StringBuilder address = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
+        for (long i = 0; i < 3; i++) {
             address.append(getRandomByteStr(baseMacSeed));
         }
         return address.toString();

@@ -15,7 +15,7 @@ import java.util.Date;
 @NoArgsConstructor
 @Builder
 public class SchemeModel {
-    private int schemeId;
+    private long schemeId;
     private String name;
     private int cpu;
     private long memory;

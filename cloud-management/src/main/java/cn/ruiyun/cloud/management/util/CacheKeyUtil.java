@@ -12,15 +12,15 @@ public class CacheKeyUtil {
 
 
 
-    public static String getHostLastKeepKey(int hostId) {
+    public static String getHostLastKeepKey(long hostId) {
         return "Cloud.Host.Keep." + hostId;
     }
 
-    public static String getHostConnectionKey(int hostId) {
+    public static String getHostConnectionKey(long hostId) {
         return "Cloud.Host.Connection." + hostId;
     }
 
-    public static String getUserToken(Integer userId) {
+    public static String getUserToken(Long userId) {
         return "User.Token." + userId;
     }
 
@@ -28,7 +28,7 @@ public class CacheKeyUtil {
         return "User.Token." + token;
     }
 
-    public static String getUserInfo(Integer userId) {
+    public static String getUserInfo(Long userId) {
         return "User.Info." + userId;
     }
 

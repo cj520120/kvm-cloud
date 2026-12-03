@@ -29,7 +29,7 @@ public class ConnectSuccessHandler implements PacketHandler {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.AGENT_CONNECT;
     }
 }

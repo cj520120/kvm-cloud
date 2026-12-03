@@ -13,8 +13,8 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestNetworkAttachRequest {
-    private int guestId;
-    private int networkId;
+    private long guestId;
+    private long networkId;
     private String driver;
 
     public void validate() {

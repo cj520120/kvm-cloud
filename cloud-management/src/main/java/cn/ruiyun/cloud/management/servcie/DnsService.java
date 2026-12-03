@@ -25,18 +25,18 @@ public class DnsService extends AbstractService {
     @Autowired
     private DnsDao dnsDao;
 
-    public List<DnsEntity> listDnsByNetworkId(int networkId) {
+    public List<DnsEntity> listDnsByNetworkId(long networkId) {
         List<DnsEntity> entityList = this.dnsDao.listByNetworkId(networkId);
         return entityList;
     }
 
-    public Page<DnsEntity> search(int networkId, String keyword, int no, int size) {
+    public Page<DnsEntity> search(long networkId, String keyword, long no, long size) {
 
         Page<DnsEntity> page = this.dnsDao.search(networkId, keyword, no, size);
         return page;
     }
 
-    public List<DnsEntity> listLocalNetworkDns(int networkId) {
+    public List<DnsEntity> listLocalNetworkDns(long networkId) {
         NetworkEntity network = networkDao.findById(networkId);
         if (network == null) {
             return new ArrayList<>();
@@ -44,7 +44,7 @@ public class DnsService extends AbstractService {
         return this.dnsDao.listByNetworkId(networkId);
     }
 
-    public void deleteDns(int dnsId) {
+    public void deleteDns(long dnsId) {
         DnsEntity entity = this.dnsDao.findById(dnsId);
         if (entity != null) {
             this.dnsDao.deleteById(dnsId);
@@ -54,7 +54,7 @@ public class DnsService extends AbstractService {
 
     }
 
-    public DnsEntity createDns(int networkId, String domain, String ip) {
+    public DnsEntity createDns(long networkId, String domain, String ip) {
         DnsEntity entity = DnsEntity.builder().dnsIp(ip).dnsDomain(domain).networkId(networkId).createTime(new Date()).build();
         dnsDao.insert(entity);
         NotifyContextHolderUtil.append(NotifyData.<List<DnsModel>>builder().id(networkId).type(Constant.NotifyType.UPDATE_COMPONENT_DNS).build());
@@ -62,7 +62,7 @@ public class DnsService extends AbstractService {
         return entity;
     }
 
-    public DnsEntity getDnsInfo(int dnsId) {
+    public DnsEntity getDnsInfo(long dnsId) {
         DnsEntity entity = this.dnsDao.findById(dnsId);
         if (entity == null) {
             throw new CodeException(ErrorCode.DNS_NOT_FOUND, "dns不存在");

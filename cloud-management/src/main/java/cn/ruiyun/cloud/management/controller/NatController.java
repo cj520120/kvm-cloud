@@ -21,9 +21,9 @@ public class NatController extends BaseController {
     private NetworkService networkService;
 
     @GetMapping("/api/nat/search")
-    public ResultUtil<Page<NatModel>> search(@RequestParam("componentId") int componentId, @RequestParam(value = "keyword", required = false) String keyword,
-                                             @RequestParam("no") int no,
-                                             @RequestParam("size") int size) {
+    public ResultUtil<Page<NatModel>> search(@RequestParam("componentId") long componentId, @RequestParam(value = "keyword", required = false) String keyword,
+                                             @RequestParam("no") long no,
+                                             @RequestParam("size") long size) {
         Page<NatEntity> page = networkService.searchComponentNat(keyword, componentId, no, size);
         Page<NatModel> pageModel = Page.convert(page, this.convertService::initNatModel);
         return ResultUtil.success(pageModel);

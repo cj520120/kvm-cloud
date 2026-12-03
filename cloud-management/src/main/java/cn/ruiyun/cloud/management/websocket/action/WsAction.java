@@ -23,5 +23,5 @@ public interface WsAction<T> {
      *
      * @return
      */
-    int getCommand();
+    long getCommand();
 }

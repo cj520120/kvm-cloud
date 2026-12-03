@@ -14,7 +14,7 @@ import org.springframework.util.StringUtils;
 @AllArgsConstructor
 public class VolumeCreateRequest {
     private String description;
-    private int storageId;
+    private long storageId;
     private long volumeSize;
 
     public void validate() {

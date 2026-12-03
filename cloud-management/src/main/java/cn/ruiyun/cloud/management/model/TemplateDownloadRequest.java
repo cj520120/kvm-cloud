@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TemplateDownloadRequest {
-    private int templateId;
+    private long templateId;
 
     public void validate() {
         if (templateId <= 0) {

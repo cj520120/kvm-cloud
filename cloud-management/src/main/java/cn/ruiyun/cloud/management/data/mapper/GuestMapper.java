@@ -17,5 +17,5 @@ public interface GuestMapper extends BaseMapper<GuestEntity> {
      * @param templateId
      */
     @Update("update tbl_guest_info set guest_cd_room=0 where guest_cd_room=#{templateId}")
-    void detachCdByTemplateId(@Param("templateId") int templateId);
+    void detachCdByTemplateId(@Param("templateId") long templateId);
 }

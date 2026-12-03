@@ -16,7 +16,7 @@ public class SchemeDao {
     @Autowired
     private SchemeMapper mapper;
 
-    public SchemeEntity findById(int id) {
+    public SchemeEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -24,14 +24,14 @@ public class SchemeDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<SchemeEntity> search(String keyword, int no, int size) {
+    public Page<SchemeEntity> search(String keyword, long no, long size) {
         QueryWrapper<SchemeEntity> wrapper = new QueryWrapper<>();
         if (!ObjectUtils.isEmpty(keyword)) {
             String condition = "%" + keyword + "%";
             wrapper.like(SchemeEntity.SCHEME_NAME, condition);
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
+        long nOffset = (no - 1) * size;
         wrapper.last("limit " + nOffset + ", " + size);
         List<SchemeEntity> list = this.mapper.selectList(wrapper);
         Page<SchemeEntity> page = Page.create(nCount, nOffset, size);
@@ -39,7 +39,7 @@ public class SchemeDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -52,7 +52,7 @@ public class SchemeDao {
         return entity;
     }
 
-    public List<SchemeEntity> listByIds(List<Integer> schemeIds) {
+    public List<SchemeEntity> listByIds(List<Long> schemeIds) {
         if (ObjectUtils.isEmpty(schemeIds)) {
             return new ArrayList<>();
         }

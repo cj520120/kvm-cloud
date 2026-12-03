@@ -61,7 +61,7 @@ public class UpdateComponentRouteProcess extends AbstractClusterMessageProcess<V
         @AllArgsConstructor
         public static class Rule {
             private String ip;
-            private int cidr;
+            private long cidr;
             private String nexthop;
         }
     }

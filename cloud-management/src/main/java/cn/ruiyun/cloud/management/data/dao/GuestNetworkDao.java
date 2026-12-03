@@ -14,16 +14,16 @@ public class GuestNetworkDao {
     @Autowired
     private GuestNetworkMapper mapper;
 
-    public GuestNetworkEntity findById(int id) {
+    public GuestNetworkEntity findById(long id) {
         return mapper.selectById(id);
     }
 
-    public GuestNetworkEntity findByIp(int networkId, String ip) {
+    public GuestNetworkEntity findByIp(long networkId, String ip) {
         QueryWrapper<GuestNetworkEntity> wrapper = new QueryWrapper<GuestNetworkEntity>().eq(GuestNetworkEntity.NETWORK_IP, ip).eq(GuestNetworkEntity.NETWORK_ID, networkId);
         return mapper.selectOne(wrapper);
     }
 
-    public int countByAllocateGuest(int networkId) {
+    public long countByAllocateGuest(long networkId) {
         return Math.toIntExact(mapper.selectCount(new QueryWrapper<GuestNetworkEntity>().eq(GuestNetworkEntity.NETWORK_ID, networkId).eq(GuestNetworkEntity.ALLOCATE_TYPE, Constant.NetworkAllocateType.GUEST).ne(GuestNetworkEntity.ALLOCATE_ID, 0)));
     }
 
@@ -31,14 +31,14 @@ public class GuestNetworkDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public List<GuestNetworkEntity> listByGuestId(int guestId) {
+    public List<GuestNetworkEntity> listByGuestId(long guestId) {
         QueryWrapper<GuestNetworkEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(GuestNetworkEntity.ALLOCATE_ID, guestId);
         wrapper.eq(GuestNetworkEntity.ALLOCATE_TYPE, Constant.NetworkAllocateType.GUEST);
         return mapper.selectList(wrapper);
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -51,20 +51,20 @@ public class GuestNetworkDao {
         return entity;
     }
 
-    public void deleteByNetworkId(int networkId) {
+    public void deleteByNetworkId(long networkId) {
         mapper.delete(new QueryWrapper<GuestNetworkEntity>().eq(GuestNetworkEntity.NETWORK_ID, networkId));
     }
 
-    public List<GuestNetworkEntity> listByAllocate(int allocateType, int allocateId) {
+    public List<GuestNetworkEntity> listByAllocate(int allocateType, long allocateId) {
         QueryWrapper<GuestNetworkEntity> wrapper = new QueryWrapper<GuestNetworkEntity>().eq(GuestNetworkEntity.ALLOCATE_ID, allocateId).eq(GuestNetworkEntity.ALLOCATE_TYPE, allocateType);
         return mapper.selectList(wrapper);
     }
 
-    public List<GuestNetworkEntity> listByNetworkId(int networkId) {
+    public List<GuestNetworkEntity> listByNetworkId(long networkId) {
         return mapper.selectList(new QueryWrapper<GuestNetworkEntity>().eq(GuestNetworkEntity.NETWORK_ID, networkId));
     }
 
-    public GuestNetworkEntity allocate(int networkId) {
+    public GuestNetworkEntity allocate(long networkId) {
         QueryWrapper<GuestNetworkEntity> wrapper = new QueryWrapper<>();
         wrapper.eq(GuestNetworkEntity.NETWORK_ID, networkId)
                 .eq(GuestNetworkEntity.ALLOCATE_TYPE, Constant.NetworkAllocateType.DEFAULT)

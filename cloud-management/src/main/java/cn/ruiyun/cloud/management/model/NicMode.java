@@ -10,10 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NicMode {
-    private int id;
+    private long id;
     private String mac;
     private String ip;
-    private int allocateId;
+    private long allocateId;
     private int allocateType;
     private String allocateDescription;
 }

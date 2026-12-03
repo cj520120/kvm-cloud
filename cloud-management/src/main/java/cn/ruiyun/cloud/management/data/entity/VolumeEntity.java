@@ -39,13 +39,13 @@ public class VolumeEntity {
     public static final String SERIAL = "volume_serial";
 
     @TableId(type = IdType.AUTO, value = VOLUME_ID)
-    private Integer volumeId;
+    private Long volumeId;
     @TableField(TEMPLATE_ID)
-    private Integer templateId;
+    private Long templateId;
     @TableField(STORAGE_ID)
-    private Integer storageId;
+    private Long storageId;
     @TableField(HOST_ID)
-    private Integer hostId;
+    private Long hostId;
     @TableField(VOLUME_NAME)
     private String name;
     @TableField(VOLUME_DESCRIPTION)
@@ -61,7 +61,7 @@ public class VolumeEntity {
     @TableField(VOLUME_TYPE)
     private String type;
     @TableField(GUEST_ID)
-    private Integer guestId;
+    private Long guestId;
     @TableField(DEVICE_ID)
     private Integer deviceId;
     @TableField(DEVICE_DRIVER)

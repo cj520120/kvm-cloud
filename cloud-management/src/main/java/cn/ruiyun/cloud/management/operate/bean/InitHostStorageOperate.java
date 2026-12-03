@@ -18,7 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 @SuperBuilder
 public class InitHostStorageOperate extends BaseOperateParam {
-    private int storageId;
+    private long storageId;
     private List<InitHostStorageOperate.HostStorageBind> hostStorageBinds;
 
     @Override
@@ -36,7 +36,7 @@ public class InitHostStorageOperate extends BaseOperateParam {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class HostStorageBind {
-        private Integer storageId;
-        private Integer hostId;
+        private Long storageId;
+        private Long hostId;
     }
 }

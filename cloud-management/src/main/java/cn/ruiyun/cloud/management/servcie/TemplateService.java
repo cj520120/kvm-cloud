@@ -38,13 +38,13 @@ public class TemplateService extends AbstractService {
         return templateList;
     }
 
-    public Page<TemplateEntity> search(Integer templateType, Integer templateStatus, String keyword, int no, int size) {
+    public Page<TemplateEntity> search(Integer templateType, Long templateStatus, String keyword, long no, long size) {
 
         Page<TemplateEntity> page = this.templateDao.search(templateType, templateStatus, keyword, no, size);
         return page;
     }
 
-    public TemplateEntity getTemplateById(int templateId) {
+    public TemplateEntity getTemplateById(long templateId) {
         TemplateEntity template = this.templateDao.findById(templateId);
         if (template == null) {
             throw new CodeException(ErrorCode.TEMPLATE_NOT_FOUND, "Template not found.");
@@ -75,7 +75,7 @@ public class TemplateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public TemplateEntity updateTemplateScript(int id, String localCloudCfg, String vendorData, int cloudWaitFlag) {
+    public TemplateEntity updateTemplateScript(long id, String localCloudCfg, String vendorData, int cloudWaitFlag) {
 
         TemplateEntity template = templateDao.findById(id);
         if (template == null) {
@@ -90,7 +90,7 @@ public class TemplateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public TemplateEntity downloadTemplate(int templateId) {
+    public TemplateEntity downloadTemplate(long templateId) {
         StorageEntity storage = allocateService.allocateStorage(Constant.StorageCategory.TEMPLATE, 0);
         TemplateEntity template = this.templateDao.findById(templateId);
         switch (template.getStatus()) {
@@ -127,7 +127,7 @@ public class TemplateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public TemplateEntity createVolumeTemplate(int volumeId, String name, String arch) {
+    public TemplateEntity createVolumeTemplate(long volumeId, String name, String arch) {
         VolumeEntity volume = this.volumeDao.findById(volumeId);
         if (volume.getStatus() != Constant.VolumeStatus.READY) {
             throw new CodeException(ErrorCode.VOLUME_NOT_READY, "当前磁盘状态未就绪");
@@ -188,7 +188,7 @@ public class TemplateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public TemplateEntity destroyTemplate(int templateId) {
+    public TemplateEntity destroyTemplate(long templateId) {
         TemplateEntity template = this.templateDao.findById(templateId);
         if (template == null) {
             throw new CodeException(ErrorCode.TEMPLATE_NOT_FOUND, "模版不存在");
@@ -213,7 +213,7 @@ public class TemplateService extends AbstractService {
 
     }
 
-    public List<TemplateEntity> listTemplateByIds(List<Integer> templateIds) {
+    public List<TemplateEntity> listTemplateByIds(List<Long> templateIds) {
         return this.templateDao.listByIds(templateIds);
     }
 }

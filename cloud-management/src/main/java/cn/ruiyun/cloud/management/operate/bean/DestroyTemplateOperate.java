@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class DestroyTemplateOperate extends BaseOperateParam {
-    private int templateId;
+    private long templateId;
 
     @Override
     public int getType() {

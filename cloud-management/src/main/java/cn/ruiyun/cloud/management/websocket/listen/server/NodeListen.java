@@ -30,12 +30,12 @@ public class NodeListen extends AbstractWsService<WsMessage<byte[]>, ByteBuffer>
     }
 
     @Override
-    protected int getSocketType() {
+    protected long getSocketType() {
         return SocketType.NODE_SOCKET;
     }
 
     @Override
-    protected int getTimeoutSeconds() {
+    protected long getTimeoutSeconds() {
         return 30;
     }
 }

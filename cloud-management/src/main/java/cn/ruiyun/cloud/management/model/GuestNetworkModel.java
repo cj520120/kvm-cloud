@@ -13,9 +13,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class GuestNetworkModel {
-    private int guestNetworkId;
-    private int guestId;
-    private int networkId;
+    private long guestNetworkId;
+    private long guestId;
+    private long networkId;
     private int deviceId;
     private String driveType;
     private String mac;

@@ -12,7 +12,7 @@ import org.springframework.util.StringUtils;
 @Setter
 @Getter
 public class SchemeModifyRequest {
-    private int schemeId;
+    private long schemeId;
     private String name;
     private int cpu;
     private long memory;

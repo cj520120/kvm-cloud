@@ -19,7 +19,7 @@ public class GuestPciAttachRequest {
     // PCI 十六进制正则：仅允许 0-9、a-f、A-F
     private static final Pattern HEX_PATTERN = Pattern.compile("^[0-9a-fA-F]+$");
 
-    private int guestId;
+    private long guestId;
     // 改为字符串，存储十六进制
     private String domain;
     private String bus;

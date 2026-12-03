@@ -33,7 +33,7 @@ public class DestroyStorageOperateServiceImpl extends AbstractOperateService<Des
     @Override
     public void operate(DestroyStorageOperate param) {
         StorageEntity storage = this.storageDao.findById(param.getStorageId());
-        List<Integer> hostIds;
+        List<Long> hostIds;
         if (Objects.equals(storage.getType(), Constant.StorageType.LOCAL)) {
             hostIds = Collections.singletonList(storage.getHostId());
         } else {

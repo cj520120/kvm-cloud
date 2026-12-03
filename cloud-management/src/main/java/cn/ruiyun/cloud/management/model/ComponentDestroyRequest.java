@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ComponentDestroyRequest {
-    private int componentId;
+    private long componentId;
 
     public void validate() {
         if (componentId <= 0) {

@@ -52,7 +52,7 @@ public class RebootGuestOperateServiceImpl extends AbstractOperateService<Reboot
             if (guest.getHostId() > 0) {
                 guest.setStatus(Constant.GuestStatus.RUNNING);
             } else {
-                guest.setLastHostId(0);
+                guest.setLastHostId(0L);
                 guest.setStatus(Constant.GuestStatus.STOP);
             }
             guestDao.update(guest);

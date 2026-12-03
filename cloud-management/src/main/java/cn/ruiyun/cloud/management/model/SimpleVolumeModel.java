@@ -14,11 +14,11 @@ import java.util.Date;
 @NoArgsConstructor
 public class SimpleVolumeModel {
 
-    private Integer volumeId;
+    private Long volumeId;
     private String description;
-    private int templateId;
-    private int storageId;
-    private int hostId;
+    private long templateId;
+    private long storageId;
+    private long hostId;
     private String name;
     private String path;
     private long capacity;
@@ -27,7 +27,7 @@ public class SimpleVolumeModel {
     private String type;
     private int status;
 
-    private int guestId;
+    private long guestId;
     private int deviceId;
     private String deviceDriver;
     private String serial;

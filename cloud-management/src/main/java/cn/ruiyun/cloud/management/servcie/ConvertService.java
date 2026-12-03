@@ -41,19 +41,19 @@ public class ConvertService {
 
 
     public List<GuestModel> initGuestList(List<GuestEntity> entityList) {
-        List<Integer> hostIds = entityList.stream().map(GuestEntity::getHostId).collect(Collectors.toList());
+        List<Long> hostIds = entityList.stream().map(GuestEntity::getHostId).collect(Collectors.toList());
         hostIds.addAll(entityList.stream().map(GuestEntity::getBindHostId).distinct().collect(Collectors.toList()));
-        List<Integer> groupIds = entityList.stream().map(GuestEntity::getGroupId).distinct().collect(Collectors.toList());
-        List<Integer> schemeIds = entityList.stream().map(GuestEntity::getSchemeId).distinct().collect(Collectors.toList());
-        List<Integer> networkIds = entityList.stream().map(GuestEntity::getNetworkId).distinct().collect(Collectors.toList());
-        List<Integer> templateIds = entityList.stream().map(GuestEntity::getCdRoom).distinct().collect(Collectors.toList());
-        List<Integer> componentIds = entityList.stream().filter(guest -> Objects.equals(guest.getType(), Constant.GuestType.COMPONENT)).map(GuestEntity::getOtherId).distinct().collect(Collectors.toList());
-        Map<Integer, HostEntity> hostMap = this.hostService.listHostByIds(hostIds).stream().collect(Collectors.toMap(HostEntity::getHostId, h -> h));
-        Map<Integer, GroupEntity> groupMap = this.groupService.listGroupByIds(groupIds).stream().collect(Collectors.toMap(GroupEntity::getGroupId, g -> g));
-        Map<Integer, SchemeEntity> schemeMap = this.schemeService.listSchemeByIds(schemeIds).stream().collect(Collectors.toMap(SchemeEntity::getSchemeId, s -> s));
-        Map<Integer, NetworkEntity> networkMap = this.networkService.listNetworkByIds(networkIds).stream().collect(Collectors.toMap(NetworkEntity::getNetworkId, n -> n));
-        Map<Integer, TemplateEntity> templateMap = this.templateService.listTemplateByIds(templateIds).stream().collect(Collectors.toMap(TemplateEntity::getTemplateId, t -> t));
-        Map<Integer, ComponentEntity> componentMap = this.componentService.listComponentByIds(componentIds).stream().collect(Collectors.toMap(ComponentEntity::getComponentId, c -> c));
+        List<Long> groupIds = entityList.stream().map(GuestEntity::getGroupId).distinct().collect(Collectors.toList());
+        List<Long> schemeIds = entityList.stream().map(GuestEntity::getSchemeId).distinct().collect(Collectors.toList());
+        List<Long> networkIds = entityList.stream().map(GuestEntity::getNetworkId).distinct().collect(Collectors.toList());
+        List<Long> templateIds = entityList.stream().map(GuestEntity::getCdRoom).distinct().collect(Collectors.toList());
+        List<Long> componentIds = entityList.stream().filter(guest -> Objects.equals(guest.getType(), Constant.GuestType.COMPONENT)).map(GuestEntity::getOtherId).distinct().collect(Collectors.toList());
+        Map<Long, HostEntity> hostMap = this.hostService.listHostByIds(hostIds).stream().collect(Collectors.toMap(HostEntity::getHostId, h -> h));
+        Map<Long, GroupEntity> groupMap = this.groupService.listGroupByIds(groupIds).stream().collect(Collectors.toMap(GroupEntity::getGroupId, g -> g));
+        Map<Long, SchemeEntity> schemeMap = this.schemeService.listSchemeByIds(schemeIds).stream().collect(Collectors.toMap(SchemeEntity::getSchemeId, s -> s));
+        Map<Long, NetworkEntity> networkMap = this.networkService.listNetworkByIds(networkIds).stream().collect(Collectors.toMap(NetworkEntity::getNetworkId, n -> n));
+        Map<Long, TemplateEntity> templateMap = this.templateService.listTemplateByIds(templateIds).stream().collect(Collectors.toMap(TemplateEntity::getTemplateId, t -> t));
+        Map<Long, ComponentEntity> componentMap = this.componentService.listComponentByIds(componentIds).stream().collect(Collectors.toMap(ComponentEntity::getComponentId, c -> c));
         List<GuestModel> models = new ArrayList<>();
         for (GuestEntity entity : entityList) {
             GuestModel model = BeanConverter.convert(entity, GuestModel.class);
@@ -130,8 +130,8 @@ public class ConvertService {
 
     public List<SimpleVolumeModel> initSimpleVolumeModels(List<VolumeEntity> entityList) {
         List<SimpleVolumeModel> models = BeanConverter.convert(entityList, SimpleVolumeModel.class);
-        List<Integer> guestIds = entityList.stream().map(VolumeEntity::getGuestId).collect(Collectors.toList());
-        Map<Integer, GuestEntity> guestMap = this.guestService.selectByIds(guestIds).stream().collect(Collectors.toMap(GuestEntity::getGuestId, o -> o));
+        List<Long> guestIds = entityList.stream().map(VolumeEntity::getGuestId).collect(Collectors.toList());
+        Map<Long, GuestEntity> guestMap = this.guestService.selectByIds(guestIds).stream().collect(Collectors.toMap(GuestEntity::getGuestId, o -> o));
         for (SimpleVolumeModel model : models) {
             GuestEntity guest = guestMap.get(model.getGuestId());
             if (guest != null) {
@@ -168,7 +168,7 @@ public class ConvertService {
         float overCpu = RequestContextHolderUtil.get("Over.Cpu", () -> (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_CPU));
         float overMemory = RequestContextHolderUtil.get("Over.Memory", () -> (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_MEMORY));
 
-        entity.setTotalCpu((int) (entity.getTotalCpu() * overCpu));
+        entity.setTotalCpu( (long)(entity.getTotalCpu() * overCpu));
         entity.setTotalMemory((long) (entity.getTotalMemory() * overMemory));
         return BeanConverter.convert(entity, HostModel.class);
     }

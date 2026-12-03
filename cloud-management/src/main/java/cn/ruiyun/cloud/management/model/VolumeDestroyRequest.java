@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VolumeDestroyRequest {
-    private int volumeId;
+    private long volumeId;
 
     public void validate() {
         if (volumeId <= 0) {

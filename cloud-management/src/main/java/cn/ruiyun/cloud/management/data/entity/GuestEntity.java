@@ -47,15 +47,15 @@ public class GuestEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = GUEST_ID)
-    private Integer guestId;
+    private Long guestId;
     @TableField(GROUP_ID)
-    private Integer groupId;
+    private Long groupId;
     @TableField(GUEST_NAME)
     private String name;
     @TableField(GUEST_UUID)
     private String uuid;
     @TableField(GUEST_TEMPLATE_ID)
-    private Integer templateId;
+    private Long templateId;
     @TableField(GUEST_DESCRIPTION)
     private String description;
     @TableField(GUEST_CPU)
@@ -65,23 +65,23 @@ public class GuestEntity {
     @TableField(GUEST_MEMORY)
     private Long memory;
     @TableField(GUEST_CD_ROOM)
-    private Integer cdRoom;
+    private Long cdRoom;
     @TableField(BIND_HOST_ID)
-    private Integer bindHostId;
+    private Long bindHostId;
     @TableField(HOST_ID)
-    private Integer hostId;
+    private Long hostId;
     @TableField(LAST_HOST_ID)
-    private Integer lastHostId;
+    private Long lastHostId;
     @TableField(SCHEME_ID)
-    private Integer schemeId;
+    private Long schemeId;
     @TableField(GUEST_ARCH)
     private String arch;
     @TableField(NETWORK_ID)
-    private Integer networkId;
+    private Long networkId;
     @TableField(GUEST_IP)
     private String guestIp;
     @TableField(OTHER_ID)
-    private Integer otherId;
+    private Long otherId;
     @TableField(SYSTEM_CATEGORY)
     private Integer systemCategory;
     @TableField(GUEST_TYPE)

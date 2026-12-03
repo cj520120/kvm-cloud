@@ -27,7 +27,7 @@ public class SchemeController extends BaseController {
     private SchemeService schemeService;
 
     @GetMapping("/api/scheme/info")
-    public ResultUtil<SchemeModel> getSchemeInfo(@RequestParam("schemeId") int schemeId) {
+    public ResultUtil<SchemeModel> getSchemeInfo(@RequestParam("schemeId") long schemeId) {
         SchemeEntity scheme = this.schemeService.getSchemeInfo(schemeId);
         return ResultUtil.success(this.convertService.initSchemeModel(scheme));
     }
@@ -42,8 +42,8 @@ public class SchemeController extends BaseController {
 
     @GetMapping("/api/scheme/search")
     public ResultUtil<Page<SchemeModel>> search(@RequestParam(value = "keyword", required = false) String keyword,
-                                                @RequestParam("no") int no,
-                                                @RequestParam("size") int size) {
+                                                @RequestParam("no") long no,
+                                                @RequestParam("size") long size) {
         Page<SchemeEntity> page = this.schemeService.search(keyword, no, size);
         Page<SchemeModel> models = Page.convert(page, this.convertService::initSchemeModel);
         return ResultUtil.success(models);

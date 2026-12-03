@@ -31,7 +31,7 @@ public class UserEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = USER_ID)
-    private Integer userId;
+    private Long userId;
 
     /**
      * 用户名

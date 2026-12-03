@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DnsCreateRequest {
-    private int networkId;
+    private long networkId;
     private String domain;
     private String ip;
 

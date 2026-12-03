@@ -13,7 +13,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class ComponentGuestModel {
-    private int componentId;
+    private long componentId;
     private int componentType;
     private String componentVip;
     private String basicComponentVip;

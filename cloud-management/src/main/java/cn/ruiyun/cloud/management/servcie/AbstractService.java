@@ -49,7 +49,7 @@ public abstract class AbstractService {
     protected GroupDao groupDao;
 
 
-    public GuestEntity getGuestById(int guestId) {
+    public GuestEntity getGuestById(long guestId) {
         GuestEntity entity = this.guestDao.findById(guestId);
         if (entity == null) {
             throw new CodeException(ErrorCode.GUEST_NOT_FOUND, "虚拟机不存在");
@@ -57,7 +57,7 @@ public abstract class AbstractService {
         return entity;
     }
 
-    public HostEntity getHostById(int hostId) {
+    public HostEntity getHostById(long hostId) {
         HostEntity entity = this.hostDao.findById(hostId);
         if (entity == null) {
             throw new CodeException(ErrorCode.HOST_NOT_FOUND, "主机不存在");
@@ -65,7 +65,7 @@ public abstract class AbstractService {
         return entity;
     }
 
-    public StorageEntity getStorageById(int storageId) {
+    public StorageEntity getStorageById(long storageId) {
         StorageEntity entity = this.storageDao.findById(storageId);
         if (entity == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -73,7 +73,7 @@ public abstract class AbstractService {
         return entity;
     }
 
-    public NetworkEntity getNetworkById(int networkId) {
+    public NetworkEntity getNetworkById(long networkId) {
         NetworkEntity entity = this.networkDao.findById(networkId);
         if (entity == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -81,7 +81,7 @@ public abstract class AbstractService {
         return entity;
     }
 
-    public VolumeEntity getVolumeById(int volumeId) {
+    public VolumeEntity getVolumeById(long volumeId) {
         VolumeEntity entity = this.volumeDao.findById(volumeId);
         if (entity == null) {
             throw new CodeException(ErrorCode.VOLUME_NOT_FOUND, "磁盘不存在");
@@ -97,7 +97,7 @@ public abstract class AbstractService {
         return volumeType;
     }
 
-    public GuestEntity getVolumeGuest(int volumeId) {
+    public GuestEntity getVolumeGuest(long volumeId) {
         VolumeEntity volume = this.getVolumeById(volumeId);
         return this.getGuestById(volume.getGuestId());
     }

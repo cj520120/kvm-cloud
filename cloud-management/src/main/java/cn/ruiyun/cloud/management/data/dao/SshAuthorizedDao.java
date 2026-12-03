@@ -15,7 +15,7 @@ public class SshAuthorizedDao {
     @Autowired
     private SshAuthorizedMapper mapper;
 
-    public SshAuthorizedEntity findById(int id) {
+    public SshAuthorizedEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -23,14 +23,14 @@ public class SshAuthorizedDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<SshAuthorizedEntity> search(String keyword, int no, int size) {
+    public Page<SshAuthorizedEntity> search(String keyword, long no, long size) {
         QueryWrapper<SshAuthorizedEntity> wrapper = new QueryWrapper<>();
         if (!ObjectUtils.isEmpty(keyword)) {
             String condition = "%" + keyword + "%";
             wrapper.like(SshAuthorizedEntity.SSH_NAME, condition);
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
+        long nOffset = (no - 1) * size;
         wrapper.last("limit " + nOffset + ", " + size);
         List<SshAuthorizedEntity> list = this.mapper.selectList(wrapper);
         Page<SshAuthorizedEntity> page = Page.create(nCount, nOffset, size);
@@ -38,7 +38,7 @@ public class SshAuthorizedDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 

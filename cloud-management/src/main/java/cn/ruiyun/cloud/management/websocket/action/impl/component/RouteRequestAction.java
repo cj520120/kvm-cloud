@@ -48,7 +48,7 @@ public class RouteRequestAction implements WsAction<MapData> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.COMPONENT_ROUTE_REQUEST;
     }
 
@@ -67,7 +67,7 @@ public class RouteRequestAction implements WsAction<MapData> {
         @AllArgsConstructor
         public static class Rule {
             private String ip;
-            private int cidr;
+            private long cidr;
             private String nexthop;
         }
     }

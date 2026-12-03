@@ -6,5 +6,5 @@ import lombok.Data;
 @Data
 @Builder
 public class UserContext implements ConnectContext {
-    private int userId;
+    private long userId;
 }

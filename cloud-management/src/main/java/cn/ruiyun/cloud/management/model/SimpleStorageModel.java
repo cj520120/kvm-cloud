@@ -13,14 +13,14 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SimpleStorageModel {
-    private int storageId;
+    private long storageId;
     private String description;
     private String name;
     private String type;
     private String param;
     private String mountPath;
-    private int parentId;
-    private int hostId;
+    private long parentId;
+    private long hostId;
     private int supportCategory;
     private long capacity;
     private long available;

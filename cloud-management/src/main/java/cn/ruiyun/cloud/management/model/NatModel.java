@@ -13,11 +13,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class NatModel {
-    private int natId;
-    private int componentId;
+    private long natId;
+    private long componentId;
     private String protocol;
-    private int localPort;
+    private long localPort;
     private String remoteIp;
-    private int remotePort;
+    private long remotePort;
 
 }

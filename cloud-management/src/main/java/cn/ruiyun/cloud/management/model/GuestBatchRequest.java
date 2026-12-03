@@ -14,14 +14,14 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestBatchRequest {
-    private List<Integer> guestIds;
+    private List<Long> guestIds;
     private boolean force;
 
     public void validate() {
         if (guestIds == null || guestIds.isEmpty()) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请选择虚拟机");
         }
-        for (Integer guestId : guestIds) {
+        for (Long guestId : guestIds) {
             if (guestId <= 0) {
                 throw new CodeException(ErrorCode.PARAM_ERROR, "请输入有效的虚拟机ID");
             }

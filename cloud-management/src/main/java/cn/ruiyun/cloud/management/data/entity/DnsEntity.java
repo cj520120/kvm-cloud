@@ -27,9 +27,9 @@ public class DnsEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = DNS_ID)
-    private Integer dnsId;
+    private Long dnsId;
     @TableField(NETWORK_ID)
-    private Integer networkId;
+    private Long networkId;
     @TableField(DNS_DOMAIN)
     private String dnsDomain;
     @TableField(DNS_IP)

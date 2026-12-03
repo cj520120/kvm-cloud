@@ -44,7 +44,7 @@ public class ConfigController extends BaseController {
 
     @LoginRequire
     @GetMapping("/api/config/search")
-    public ResultUtil<List<ConfigModel>> listConfig(@RequestParam("allocateType") int allocateType, @RequestParam("allocateId") int allocateId) {
+    public ResultUtil<List<ConfigModel>> listConfig(@RequestParam("allocateType") int allocateType, @RequestParam("allocateId") long allocateId) {
         List<ConfigInfo> configInfos = this.configService.listConfig(allocateType, allocateId);
         List<ConfigModel> list = configInfos.stream().map(this::initConfig).collect(Collectors.toList());
         return ResultUtil.success(list);

@@ -14,7 +14,7 @@ import java.util.Date;
 @NoArgsConstructor
 public class SimpleNetworkModel {
 
-    private int networkId;
+    private long networkId;
     private String poolId;
     private String name;
     private String startIp;
@@ -29,7 +29,7 @@ public class SimpleNetworkModel {
     private String domain;
     private int type;
     private int status;
-    private int vlanId;
-    private int basicNetworkId;
+    private long vlanId;
+    private long basicNetworkId;
     private Date createTime;
 }

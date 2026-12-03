@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StorageSupportCategoryUpdateRequest {
-    private int storageId;
+    private long storageId;
     private int supportCategory;
 
     public void validate() {

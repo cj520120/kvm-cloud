@@ -27,7 +27,7 @@ public class NatFinishInitialization extends BaseInitialization {
     }
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return 100;
     }
 }

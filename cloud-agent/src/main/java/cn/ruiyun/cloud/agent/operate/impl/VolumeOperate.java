@@ -222,7 +222,7 @@ public class VolumeOperate {
         File tempFile = FileUtil.createTempFile();
         try {
             HttpUtil.downloadFile(request.getSourceUri(), tempFile, new StreamProgress() {
-                int lastPercent = 0;
+                long lastPercent = 0;
 
                 @Override
                 public void start() {
@@ -232,7 +232,7 @@ public class VolumeOperate {
                 @Override
                 public void progress(long total, long progressSize) {
                     if (total > 0) {
-                        int percent = (int) (progressSize * 100 / total);
+                        long percent = (int) (progressSize * 100 / total);
                         if (percent != lastPercent) {
                             lastPercent = percent;
                             log.info("{} 下载进度 {}%", tempFile.getPath(), lastPercent);

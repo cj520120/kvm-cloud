@@ -35,16 +35,16 @@ public class TemplateController extends BaseController {
 
     @GetMapping("/api/template/search")
     public ResultUtil<Page<TemplateModel>> search(@RequestParam(value = "templateType", required = false) Integer templateType,
-                                                  @RequestParam(value = "templateStatus", required = false) Integer templateStatus,
+                                                  @RequestParam(value = "templateStatus", required = false) Long templateStatus,
                                                   @RequestParam("keyword") String keyword,
-                                                  @RequestParam("no") int no,
-                                                  @RequestParam("size") int size) {
+                                                  @RequestParam("no") long no,
+                                                  @RequestParam("size") long size) {
         Page<TemplateEntity> page = templateService.search(templateType, templateStatus, keyword, no, size);
         return ResultUtil.success(Page.convert(page, this.convertService::initTemplateModel));
     }
 
     @GetMapping("/api/template/info")
-    public ResultUtil<TemplateModel> getTemplateInfo(@RequestParam("templateId") int templateId) {
+    public ResultUtil<TemplateModel> getTemplateInfo(@RequestParam("templateId") long templateId) {
         TemplateEntity template = templateService.getTemplateById(templateId);
         return ResultUtil.success(this.convertService.initTemplateModel(template));
     }

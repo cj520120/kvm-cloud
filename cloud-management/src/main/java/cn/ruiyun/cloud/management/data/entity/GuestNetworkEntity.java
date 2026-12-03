@@ -32,15 +32,15 @@ public class GuestNetworkEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = GUEST_NETWORK_ID)
-    private Integer guestNetworkId;
+    private Long guestNetworkId;
     @TableField(ALLOCATE_ID)
-    private Integer allocateId;
+    private Long allocateId;
     @TableField(ALLOCATE_TYPE)
     private Integer allocateType;
     @TableField(ALLOCATE_DESCRIPTION)
     private String allocateDescription;
     @TableField(NETWORK_ID)
-    private Integer networkId;
+    private Long networkId;
     @TableField(DEVICE_ID)
     private Integer deviceId;
     @TableField(DEVICE_TYPE)

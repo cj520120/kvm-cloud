@@ -36,7 +36,7 @@ public class VolumeService extends AbstractService {
     private TemplateService templateService;
 
 
-    private VolumeEntity findAndUpdateVolumeStatus(int volumeId, int status) {
+    private VolumeEntity findAndUpdateVolumeStatus(long volumeId, int status) {
         VolumeEntity volume = this.volumeDao.findById(volumeId);
         if (volume == null) {
             throw new CodeException(ErrorCode.VOLUME_NOT_FOUND, "磁盘不存在");
@@ -50,11 +50,11 @@ public class VolumeService extends AbstractService {
     }
 
 
-    public List<VolumeEntity> listGuestVolumes(int guestId) {
+    public List<VolumeEntity> listGuestVolumes(long guestId) {
         List<VolumeEntity> diskList = this.volumeDao.listByGuestId(guestId);
         diskList.sort((o1, o2) -> {
             if (Objects.equals(o1.getStatus(), o2.getStatus())) {
-                return Integer.compare(o1.getVolumeId(), o2.getVolumeId());
+                return Long.compare(o1.getVolumeId(), o2.getVolumeId());
             }
             if (o1.getStatus() == Constant.VolumeStatus.READY) {
                 return -1;
@@ -68,7 +68,7 @@ public class VolumeService extends AbstractService {
         return diskList;
     }
 
-    public Page<VolumeEntity> search(Integer storageId, Integer status, Integer templateId, String volumeType, String keyword, int no, int size) {
+    public Page<VolumeEntity> search(Long storageId, Integer status, Long templateId, String volumeType, String keyword, long no, long size) {
         return this.volumeDao.search(storageId, status, templateId, volumeType, keyword, no, size);
 
     }
@@ -77,10 +77,10 @@ public class VolumeService extends AbstractService {
         return this.volumeDao.listAll();
     }
 
-    public List<VolumeEntity> listNoAttachVolumes(int guestId) {
+    public List<VolumeEntity> listNoAttachVolumes(long guestId) {
         GuestEntity guest = this.guestDao.findById(guestId);
         List<VolumeEntity> volumeList = this.volumeDao.listByGuestId(0);
-        int allowHostId = guest == null ? 0 : guest.getBindHostId();
+        long allowHostId = guest == null ? 0 : guest.getBindHostId();
         List<VolumeEntity> models = new ArrayList<>();
         for (VolumeEntity volume : volumeList) {
             if (!Objects.equals(volume.getStatus(), Constant.VolumeStatus.READY)) {
@@ -95,7 +95,7 @@ public class VolumeService extends AbstractService {
 
 
     @Transactional(rollbackFor = Exception.class)
-    public VolumeEntity createVolume(String description, int storageId, int templateId, long volumeSize) {
+    public VolumeEntity createVolume(String description, long storageId, long templateId, long volumeSize) {
         if (StringUtils.isEmpty(description)) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入磁盘备注");
         }
@@ -104,7 +104,7 @@ public class VolumeService extends AbstractService {
         String volumeName = NameUtil.generateVolumeName();
         VolumeEntity volume = VolumeEntity.builder()
                 .storageId(storage.getStorageId())
-                .templateId(0)
+                .templateId(0L)
                 .hostId(storage.getHostId())
                 .description(description)
                 .name(volumeName)
@@ -114,7 +114,7 @@ public class VolumeService extends AbstractService {
                 .allocation(0L)
                 .status(Constant.VolumeStatus.CREATING)
                 .deviceDriver("")
-                .guestId(0)
+                .guestId(0L)
                 .deviceId(0)
                 .createTime(new Date())
                 .device(Constant.DeviceType.DISK)
@@ -129,7 +129,7 @@ public class VolumeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public CloneInfo cloneVolume(String description, int sourceVolumeId, int storageId) {
+    public CloneInfo cloneVolume(String description, long sourceVolumeId, long storageId) {
 
         StorageEntity storage = this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, storageId);
         String volumeType = getVolumeType(storage);
@@ -164,7 +164,7 @@ public class VolumeService extends AbstractService {
                 .allocation(0L)
                 .deviceId(0)
                 .deviceDriver("")
-                .guestId(0)
+                .guestId(0L)
                 .status(Constant.VolumeStatus.CREATING)
                 .device(Constant.DeviceType.DISK)
                 .serial(DiskSerialUtil.generateDiskSerial())
@@ -183,7 +183,7 @@ public class VolumeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public VolumeEntity resizeVolume(int volumeId, long size) {
+    public VolumeEntity resizeVolume(long volumeId, long size) {
         if (size <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "请输入新增的磁盘大小");
         }
@@ -202,7 +202,7 @@ public class VolumeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public MigrateVolumeInfo migrateVolume(int sourceVolumeId, int storageId) {
+    public MigrateVolumeInfo migrateVolume(long sourceVolumeId, long storageId) {
         StorageEntity storage = this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, storageId);
         String volumeType = getVolumeType(storage);
         String volumeName = NameUtil.generateVolumeName();
@@ -237,7 +237,7 @@ public class VolumeService extends AbstractService {
                 .status(Constant.VolumeStatus.CREATING)
                 .deviceId(0)
                 .deviceDriver("")
-                .guestId(0)
+                .guestId(0L)
                 .createTime(new Date())
                 .device(Constant.DeviceType.DISK)
                 .serial(DiskSerialUtil.generateDiskSerial())
@@ -255,9 +255,9 @@ public class VolumeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public List<VolumeEntity> batchDestroyVolume(List<Integer> volumeIds) {
+    public List<VolumeEntity> batchDestroyVolume(List<Long> volumeIds) {
         List<VolumeEntity> models = new ArrayList<>(volumeIds.size());
-        for (Integer volumeId : volumeIds) {
+        for (Long volumeId : volumeIds) {
             try {
                 models.add(this.destroyVolume(volumeId));
             } catch (Exception ignored) {
@@ -268,13 +268,13 @@ public class VolumeService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public VolumeEntity createVolumeTemplate(int volumeId, String name, String arch) {
+    public VolumeEntity createVolumeTemplate(long volumeId, String name, String arch) {
         this.templateService.createVolumeTemplate(volumeId, name, arch);
         return this.getVolumeById(volumeId);
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public VolumeEntity destroyVolume(int volumeId) {
+    public VolumeEntity destroyVolume(long volumeId) {
         VolumeEntity volume = this.volumeDao.findById(volumeId);
         if (volume == null) {
             throw new CodeException(ErrorCode.VOLUME_NOT_FOUND, "磁盘不存在");

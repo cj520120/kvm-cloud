@@ -12,7 +12,7 @@ import org.springframework.util.StringUtils;
 @Setter
 @Getter
 public class UserUpdateRequest {
-    private int userId;
+    private long userId;
     private String userName;
     private short userType;
     private short userStatus;

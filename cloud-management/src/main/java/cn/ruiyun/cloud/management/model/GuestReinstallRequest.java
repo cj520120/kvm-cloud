@@ -13,14 +13,14 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestReinstallRequest {
-    private int guestId;
+    private long guestId;
     private int category;
     private int bootstrapType;
     private String bootDeviceDriver;
-    private int isoTemplateId;
-    private int diskTemplateId;
-    private int volumeId;
-    private int storageId;
+    private long isoTemplateId;
+    private long diskTemplateId;
+    private long volumeId;
+    private long storageId;
     private long diskSize;
 
     public void validate() {

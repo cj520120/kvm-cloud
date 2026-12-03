@@ -11,8 +11,8 @@ import lombok.Setter;
 @Setter
 @Getter
 public class HostUpdateRoleRequest {
-    private int hostId;
-    private int role;
+    private long hostId;
+    private long role;
 
     public void validate() {
         if (hostId <= 0) {

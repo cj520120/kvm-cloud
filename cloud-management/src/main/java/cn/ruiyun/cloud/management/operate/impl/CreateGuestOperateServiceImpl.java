@@ -42,14 +42,14 @@ public class CreateGuestOperateServiceImpl extends CreateVolumeOperateServiceImp
                     }
 
                 } else {
-                    guest.setHostId(0);
-                    guest.setLastHostId(0);
+                    guest.setHostId(0L);
+                    guest.setLastHostId(0L);
                     guest.setStatus(Constant.GuestStatus.STOP);
                     guestDao.update(guest);
                     this.allocateService.initHostAllocate();
                 }
             } else {
-                guest.setLastHostId(0);
+                guest.setLastHostId(0L);
                 guest.setStatus(Constant.GuestStatus.ERROR);
                 guestDao.update(guest);
                 this.allocateService.initHostAllocate();

@@ -14,8 +14,8 @@ import org.springframework.util.StringUtils;
 @AllArgsConstructor
 public class VolumeCloneRequest {
     private String description;
-    private int sourceVolumeId;
-    private int storageId;
+    private long sourceVolumeId;
+    private long storageId;
 
     public void validate() {
         if (StringUtils.isEmpty(description)) {

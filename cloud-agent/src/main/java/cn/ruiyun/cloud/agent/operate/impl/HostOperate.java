@@ -84,9 +84,9 @@ public class HostOperate {
                 List<Node> cellNodes = cpuNode.selectNodes("cpu");
                 for (Node cellNode : cellNodes) {
                     Element element = (Element) cellNode;
-                    int id = NumberUtil.parseInt(element.attributeValue("id"));
-                    int socketId = NumberUtil.parseInt(element.attributeValue("socket_id"));
-                    int coreId = NumberUtil.parseInt(element.attributeValue("core_id"));
+                    long id = NumberUtil.parseInt(element.attributeValue("id"));
+                    long socketId = NumberUtil.parseInt(element.attributeValue("socket_id"));
+                    long coreId = NumberUtil.parseInt(element.attributeValue("core_id"));
                     HostInfo.Topology.Cell cell = HostInfo.Topology.Cell.builder().id(id).socketId(socketId).coreId(coreId).build();
                     cells.add(cell);
                 }

@@ -11,5 +11,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ConfigQuery {
     private int type;
-    private int id;
+    private long id;
 }

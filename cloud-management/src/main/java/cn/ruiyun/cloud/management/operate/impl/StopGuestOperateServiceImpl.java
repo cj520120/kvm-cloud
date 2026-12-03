@@ -46,7 +46,7 @@ public class StopGuestOperateServiceImpl extends AbstractOperateService<StopGues
             }
             if (!param.isForce()) {
                 Map<String, Object> systemConfig = this.loadGuestConfig(guest.getHostId(), guest.getGuestId());
-                int maxWaitMinutes = (int) systemConfig.get(ConfigKey.DEFAULT_VM_STOP_MAX_EXPIRE_MINUTE);
+                long maxWaitMinutes = (int) systemConfig.get(ConfigKey.DEFAULT_VM_STOP_MAX_EXPIRE_MINUTE);
                 long expire = TimeUnit.MINUTES.toMillis(Math.max(maxWaitMinutes, 1));
                 GuestShutdownRequest request = GuestShutdownRequest.builder().name(guest.getName()).expireMillis(expire).build();
                 this.asyncInvoker(host, param, Constant.Command.GUEST_SHUTDOWN, request);
@@ -70,7 +70,7 @@ public class StopGuestOperateServiceImpl extends AbstractOperateService<StopGues
         if (guest != null && guest.getStatus() == Constant.GuestStatus.STOPPING) {
             if (resultUtil.getCode() == ErrorCode.SUCCESS) {
                 guest.setLastHostId(guest.getHostId());
-                guest.setHostId(0);
+                guest.setHostId(0L);
                 guest.setStatus(Constant.GuestStatus.STOP);
             } else {
                 guest.setLastHostId(guest.getHostId());

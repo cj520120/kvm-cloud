@@ -13,10 +13,10 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestDiskCreateRequest {
-    private int guestId;
+    private long guestId;
     private String diskDriver;
     private String description;
-    private int storageId;
+    private long storageId;
     private long volumeSize;
 
     public void validate() {

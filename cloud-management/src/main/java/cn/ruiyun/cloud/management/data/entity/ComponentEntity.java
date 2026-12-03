@@ -28,7 +28,7 @@ public class ComponentEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = COMPONENT_ID)
-    private Integer componentId;
+    private Long componentId;
     @TableField(COMPONENT_TYPE)
     private Integer componentType;
     @TableField(COMPONENT_VIP)
@@ -36,7 +36,7 @@ public class ComponentEntity {
     @TableField(BASIC_COMPONENT_VIP)
     private String basicComponentVip;
     @TableField(NETWORK_ID)
-    private Integer networkId;
+    private Long networkId;
     @TableField(CREATE_TIME)
     private Date createTime;
 }

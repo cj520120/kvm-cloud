@@ -12,7 +12,7 @@ import org.springframework.util.StringUtils;
 @Setter
 @Getter
 public class UserResetPasswordRequest {
-    private int userId;
+    private long userId;
     private String password;
 
     public void validate() {

@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class CreateNetworkOperate extends BaseOperateParam {
-    private int networkId;
+    private long networkId;
     private int networkType;
 
     @Override

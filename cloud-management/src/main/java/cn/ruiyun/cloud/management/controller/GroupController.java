@@ -33,15 +33,15 @@ public class GroupController extends BaseController {
 
     @GetMapping("/api/group/search")
     public ResultUtil<Page<GroupModel>> search(@RequestParam(value = "keyword", required = false) String keyword,
-                                               @RequestParam("no") int no,
-                                               @RequestParam("size") int size) {
+                                               @RequestParam("no") long no,
+                                               @RequestParam("size") long size) {
         Page<GroupEntity> pageEntity = this.groupService.search(keyword, no, size);
         Page<GroupModel> pageModel = Page.convert(pageEntity, this.convertService::initGroupModel);
         return ResultUtil.success(pageModel);
     }
 
     @GetMapping("/api/group/info")
-    public ResultUtil<GroupModel> getGroupInfo(@RequestParam("groupId") int groupId) {
+    public ResultUtil<GroupModel> getGroupInfo(@RequestParam("groupId") long groupId) {
         GroupEntity entity = this.groupService.getGroupById(groupId);
         return ResultUtil.success(this.convertService.initGroupModel(entity));
     }

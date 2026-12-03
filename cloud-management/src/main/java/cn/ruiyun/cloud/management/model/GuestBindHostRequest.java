@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestBindHostRequest {
-    private int guestId;
-    private int hostId;
+    private long guestId;
+    private long hostId;
 
     public void validate() {
         if (guestId <= 0) {

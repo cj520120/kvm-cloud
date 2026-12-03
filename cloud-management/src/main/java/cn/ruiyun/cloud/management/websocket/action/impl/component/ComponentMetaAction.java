@@ -66,7 +66,7 @@ public class ComponentMetaAction implements WsAction<MapData> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.COMPONENT_META_REQUEST;
     }
 

@@ -11,7 +11,7 @@ import java.nio.ByteBuffer;
 public class VncConnect extends BaseJsonData {
     private String name;
     private String id;
-    private int hostId;
+    private long hostId;
 
     public static VncConnect fromBytes(byte[] bytes) {
         return fromBytes(bytes, VncConnect.class);

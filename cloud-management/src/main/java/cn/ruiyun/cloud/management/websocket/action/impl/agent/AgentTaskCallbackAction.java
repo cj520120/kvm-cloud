@@ -33,7 +33,7 @@ public class AgentTaskCallbackAction implements WsAction<byte[]> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.AGENT_TASK_CALLBACK;
     }
 }

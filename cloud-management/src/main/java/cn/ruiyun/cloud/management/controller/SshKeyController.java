@@ -43,8 +43,8 @@ public class SshKeyController extends BaseController {
     @LoginRequire
     @GetMapping("/api/ssh/search")
     public ResultUtil<Page<SshAuthorizedModel>> search(@RequestParam(value = "keyword", required = false) String keyword,
-                                                       @RequestParam("no") int no,
-                                                       @RequestParam("size") int size) {
+                                                       @RequestParam("no") long no,
+                                                       @RequestParam("size") long size) {
         Page<SshAuthorizedEntity> page = this.sshAuthorizedService.search(keyword, no, size);
         Page<SshAuthorizedModel> pageModels = Page.convert(page, this.convertService::initSshModel);
         return ResultUtil.success(pageModels);
@@ -52,7 +52,7 @@ public class SshKeyController extends BaseController {
 
     @LoginRequire
     @GetMapping("/api/ssh/info")
-    public ResultUtil<SshAuthorizedModel> getSshKey(@RequestParam("id") int id) {
+    public ResultUtil<SshAuthorizedModel> getSshKey(@RequestParam("id") long id) {
         SshAuthorizedEntity ssh = this.sshAuthorizedService.getSshKey(id);
         return ResultUtil.success(convertService.initSshModel(ssh));
     }

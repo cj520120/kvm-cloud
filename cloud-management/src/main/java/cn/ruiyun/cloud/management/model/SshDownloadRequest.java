@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class SshDownloadRequest {
-    private int id;
+    private long id;
 
     public void validate() {
         if (id <= 0) {

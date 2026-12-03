@@ -10,13 +10,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ConfigInfo {
-    private int id;
+    private long id;
     private String key;
     private Object value;
     private int allocateType;
-    private int allocateId;
+    private long allocateId;
     private String description;
-    private int valueType;
+    private long valueType;
     private Object valueOptions;
     private boolean intern;
     private boolean defaultParam;

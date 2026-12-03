@@ -12,9 +12,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 @Slf4j
 public class ComponentClientManager {
-    public static final Map<Integer, List<Client>> COMPONENT_CLIENT_MAP = new HashMap<>();
+    public static final Map<Long, List<Client>> COMPONENT_CLIENT_MAP = new HashMap<>();
 
-    public static void addComponentClient(int componentId, Client webSocket) {
+    public static void addComponentClient(long componentId, Client webSocket) {
         synchronized (COMPONENT_CLIENT_MAP) {
             List<Client> wsList = COMPONENT_CLIENT_MAP.computeIfAbsent(componentId, k -> new CopyOnWriteArrayList<>());
             Iterator<Client> iterator = wsList.iterator();
@@ -49,7 +49,7 @@ public class ComponentClientManager {
 
     }
 
-    public static synchronized <T> void send(int componentId, NotifyData<T> message, int command) {
+    public static synchronized <T> void send(long componentId, NotifyData<T> message, long command) {
         WsMessage<NotifyData<T>> wsMessage = WsMessage.<NotifyData<T>>builder().command(command).data(message).build();
         List<Client> wsList;
         synchronized (COMPONENT_CLIENT_MAP) {

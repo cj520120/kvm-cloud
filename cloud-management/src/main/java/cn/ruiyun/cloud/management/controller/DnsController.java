@@ -25,7 +25,7 @@ public class DnsController extends BaseController {
 
     @LoginRequire
     @GetMapping("/api/dns/list")
-    public ResultUtil<List<DnsModel>> listDnsByNetworkId(@RequestParam("networkId") int networkId) {
+    public ResultUtil<List<DnsModel>> listDnsByNetworkId(@RequestParam("networkId") long networkId) {
 
         List<DnsEntity> list = this.dnsService.listDnsByNetworkId(networkId);
         List<DnsModel> modelList = list.stream().map(this.convertService::initDnsModel).collect(Collectors.toList());
@@ -35,10 +35,10 @@ public class DnsController extends BaseController {
 
     @LoginRequire
     @GetMapping("/api/dns/search")
-    public ResultUtil<Page<DnsModel>> search(@RequestParam("networkId") int networkId,
+    public ResultUtil<Page<DnsModel>> search(@RequestParam("networkId") long networkId,
                                              @RequestParam(value = "keyword", required = false) String keyword,
-                                             @RequestParam("no") int no,
-                                             @RequestParam("size") int size) {
+                                             @RequestParam("no") long no,
+                                             @RequestParam("size") long size) {
         Page<DnsEntity> page = this.dnsService.search(networkId, keyword, no, size);
         Page<DnsModel> pageModel = Page.convert(page, this.convertService::initDnsModel);
         return ResultUtil.success(pageModel);

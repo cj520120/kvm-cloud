@@ -37,7 +37,7 @@ public class ResizeVolumeOperateServiceImpl extends AbstractOperateService<Resiz
                 throw new CodeException(ErrorCode.STORAGE_NOT_READY, "存储池未就绪");
             }
             GuestEntity guest = this.guestDao.findById(volume.getGuestId());
-            int hostId = 0;
+            long hostId = 0;
             String vm = "";
             HostEntity host;
             if (guest != null && guest.getHostId() > 0) {

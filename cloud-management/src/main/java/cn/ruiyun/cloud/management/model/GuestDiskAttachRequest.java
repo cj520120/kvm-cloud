@@ -13,8 +13,8 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestDiskAttachRequest {
-    private int guestId;
-    private int volumeId;
+    private long guestId;
+    private long volumeId;
     private String diskDriver;
 
     public void validate() {

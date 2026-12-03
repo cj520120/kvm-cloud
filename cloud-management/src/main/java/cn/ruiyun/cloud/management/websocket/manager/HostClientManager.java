@@ -11,9 +11,9 @@ import java.util.*;
 
 @Slf4j
 public class HostClientManager {
-    public static final Map<Integer, Client> HOST_CLIENT_MAP = new HashMap<>();
+    public static final Map<Long, Client> HOST_CLIENT_MAP = new HashMap<>();
 
-    public static void addHost(int hostId, Client webSocket) {
+    public static void addHost(long hostId, Client webSocket) {
         synchronized (HOST_CLIENT_MAP) {
             HOST_CLIENT_MAP.put(hostId, webSocket);
         }
@@ -33,7 +33,7 @@ public class HostClientManager {
     }
 
 
-    public static synchronized <T> void send(int hostId, int command, byte[] data) {
+    public static synchronized <T> void send(long hostId, int command, byte[] data) {
         Client webSocket = HOST_CLIENT_MAP.get(hostId);
         if (webSocket != null) {
             try {
@@ -46,7 +46,7 @@ public class HostClientManager {
         }
     }
 
-    public static Client getHost(int hostId) {
+    public static Client getHost(long hostId) {
         return HOST_CLIENT_MAP.get(hostId);
     }
 

@@ -11,7 +11,7 @@ public class SystemParamConfig {
     private String description;
     private Map<String, Integer> params;
     @SerializedName("support_networks")
-    private List<Integer> supportNetworks;
+    private List<Long> supportNetworks;
 
     public static void main(String[] args) {
 

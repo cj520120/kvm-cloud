@@ -24,7 +24,7 @@ public class TaskCommitHandler implements PacketHandler {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.AGENT_TASK_SUBMIT;
     }
 }

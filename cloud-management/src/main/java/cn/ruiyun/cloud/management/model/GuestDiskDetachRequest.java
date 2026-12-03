@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestDiskDetachRequest {
-    private int guestId;
-    private int volumeId;
+    private long guestId;
+    private long volumeId;
 
     public void validate() {
         if (guestId <= 0) {

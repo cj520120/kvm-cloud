@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StorageRegisterRequest {
-    private int storageId;
+    private long storageId;
 
     public void validate() {
         if (storageId <= 0) {

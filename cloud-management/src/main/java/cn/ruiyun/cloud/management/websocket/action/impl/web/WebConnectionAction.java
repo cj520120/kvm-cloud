@@ -48,7 +48,7 @@ public class WebConnectionAction implements WsAction<MapData> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.WEB_LOGIN;
     }
 }

@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VolumeTemplateCreateRequest {
-    private int volumeId;
+    private long volumeId;
     private String name;
     private String arch;
 

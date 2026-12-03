@@ -16,7 +16,7 @@ public class TemplateDao {
     @Autowired
     private TemplateMapper mapper;
 
-    public TemplateEntity findById(int id) {
+    public TemplateEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -24,7 +24,7 @@ public class TemplateDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<TemplateEntity> search(Integer templateType, Integer templateStatus, String keyword, int no, int size) {
+    public Page<TemplateEntity> search(Integer templateType, Long templateStatus, String keyword, long no, long size) {
         QueryWrapper<TemplateEntity> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq(templateType != null, TemplateEntity.TEMPLATE_TYPE, templateType);
         queryWrapper.eq(templateStatus != null, TemplateEntity.TEMPLATE_STATUS, templateStatus);
@@ -35,8 +35,8 @@ public class TemplateDao {
                 wrapper.like(TemplateEntity.TEMPLATE_NAME, condition);
             });
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(queryWrapper));
+        long nOffset = (no - 1) * size;
         queryWrapper.last("limit " + nOffset + ", " + size);
         List<TemplateEntity> list = this.mapper.selectList(queryWrapper);
         Page<TemplateEntity> page = Page.create(nCount, nOffset, size);
@@ -44,7 +44,7 @@ public class TemplateDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -57,7 +57,7 @@ public class TemplateDao {
         return entity;
     }
 
-    public List<TemplateEntity> listByIds(List<Integer> templateIds) {
+    public List<TemplateEntity> listByIds(List<Long> templateIds) {
         if (ObjectUtils.isEmpty(templateIds)) {
             return new ArrayList<>();
         }

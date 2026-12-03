@@ -14,7 +14,7 @@ public class CommandExecutor {
     public static CommandResult executeCommand(String[] commands) {
         StringBuilder outputBuilder = new StringBuilder();
         StringBuilder errorBuilder = new StringBuilder();
-        int exitCode = -1;
+        long exitCode = -1;
 
         try {
             log.info("开始执行Shell脚本:{}", String.join(" ", commands));
@@ -49,7 +49,7 @@ public class CommandExecutor {
     public static class CommandResult {
         private final String output;
         private final String error;
-        private final int exitCode;
+        private final long exitCode;
 
     }
 }

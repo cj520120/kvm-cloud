@@ -48,7 +48,7 @@ public class NioSelector {
                             SocketChannel channel = (SocketChannel) sk.channel();
                             try {
                                 socketReceiveBuffer.clear();
-                                int len = channel.read(socketReceiveBuffer);
+                                long len = channel.read(socketReceiveBuffer);
                                 if (len < 0) {
                                     closeChannel(channel);
                                 } else if (len > 0) {

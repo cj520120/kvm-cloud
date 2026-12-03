@@ -37,12 +37,12 @@ public class TaskService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void addTask(BaseOperateParam operateParam, int delayMinute, boolean update) {
+    public void addTask(BaseOperateParam operateParam, long delayMinute, boolean update) {
         TaskEntity task = this.findTask(operateParam.getTaskId());
-        int updateDelayMinute = delayMinute;
+        long updateDelayMinute = delayMinute;
         if (task == null) {
             task = TaskEntity.builder().taskId(operateParam.getTaskId())
-                    .version(0)
+                    .version(0L)
                     .title(operateParam.getTitle())
                     .type(operateParam.getClass().getName())
                     .param(GsonBuilderUtil.create().toJson(operateParam))
@@ -53,7 +53,7 @@ public class TaskService {
             taskDao.insert(task);
         } else if (update) {
             task.setExpireTime(new Date(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1)));
-            task.setVersion(0);
+            task.setVersion(0L);
             taskDao.update(task);
         }
         TaskEntity finalTask = task;
@@ -70,7 +70,7 @@ public class TaskService {
 
 
     @Transactional(rollbackFor = Exception.class)
-    public List<TaskEntity> listCanRunTask(int count) {
+    public List<TaskEntity> listCanRunTask(long count) {
         return this.taskDao.listCanRunTask(count);
     }
 

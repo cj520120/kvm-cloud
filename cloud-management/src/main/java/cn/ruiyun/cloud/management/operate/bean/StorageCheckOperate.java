@@ -18,7 +18,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 public class StorageCheckOperate extends BaseOperateParam {
 
-    private int storageId;
+    private long storageId;
 
     @Override
     public int getType() {

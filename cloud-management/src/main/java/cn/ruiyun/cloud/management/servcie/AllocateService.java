@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 public class AllocateService extends AbstractService {
 
 
-    public StorageEntity allocateStorage(int category, int storageId) {
+    public StorageEntity allocateStorage(long category, long storageId) {
         if (storageId > 0) {
             StorageEntity storage = storageDao.findById(storageId);
             if (storage == null) {
@@ -43,7 +43,7 @@ public class AllocateService extends AbstractService {
                         && storage.getStatus() == Constant.StorageStatus.READY
                         && !Objects.equals(storage.getType(), Constant.StorageType.LOCAL)
         ).collect(Collectors.toList());
-        Map<Integer, Float> scoreMap = storageList.parallelStream().collect(Collectors.toMap(StorageEntity::getStorageId, entity -> {
+        Map<Long, Float> scoreMap = storageList.parallelStream().collect(Collectors.toMap(StorageEntity::getStorageId, entity -> {
             List<ConfigQuery> queryList = Arrays.asList(
                     ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(0).build(),
                     ConfigQuery.builder().type(Constant.ConfigType.STORAGE).id(entity.getStorageId()).build()
@@ -59,7 +59,7 @@ public class AllocateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestNetworkEntity allocateNetwork(int networkId, int allocateId, int allocateType, int deviceId, String device, String allocateDescription) {
+    public GuestNetworkEntity allocateNetwork(long networkId, long allocateId, int allocateType, int deviceId, String device, String allocateDescription) {
         GuestNetworkEntity guestNetwork = guestNetworkDao.allocate(networkId);//.selectOne(wrapper);
         if (guestNetwork == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_SPACE, "没有可用的网络资源，networkId=" + networkId);
@@ -74,12 +74,12 @@ public class AllocateService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestNetworkEntity releaseNetwork(int guestNetworkId) {
+    public GuestNetworkEntity releaseNetwork(long guestNetworkId) {
         GuestNetworkEntity guestNetwork = this.guestNetworkDao.findById(guestNetworkId);
         if (guestNetwork == null) {
             throw new CodeException(ErrorCode.NETWORK_NIC_NOT_FOUND, "网络不存在");
         }
-        guestNetwork.setAllocateId(0);
+        guestNetwork.setAllocateId(0L);
         guestNetwork.setAllocateType(Constant.NetworkAllocateType.DEFAULT);
         guestNetwork.setAllocateDescription("");
         guestNetwork.setDeviceId(0);
@@ -88,14 +88,14 @@ public class AllocateService extends AbstractService {
         return guestNetwork;
     }
 
-    public HostEntity allocateHost(int role, int hostId, String arch, int mustHostId, int cpu, long memory) {
+    public HostEntity allocateHost(long role, long hostId, String arch, long mustHostId, int cpu, long memory) {
         if (mustHostId > 0) {
             HostEntity host = this.hostDao.findById(mustHostId);
             if (role != HostRole.NONE && (host.getRole() & role) != role) {
                 throw new CodeException(ErrorCode.HOST_ROLE_NOT_SUPPORT, "主机角色不支持");
             }
             List<ConfigQuery> queryList = Arrays.asList(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).build(), ConfigQuery.builder().type(Constant.ConfigType.HOST).id(host.getHostId()).build());
-            host.setTotalCpu((int) (host.getTotalCpu() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_CPU)));
+            host.setTotalCpu((long) (host.getTotalCpu() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_CPU)));
             host.setTotalMemory((long) (host.getTotalMemory() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_MEMORY)));
             if (host.getStatus() != Constant.HostStatus.ONLINE) {
                 throw new CodeException(ErrorCode.HOST_NOT_READY, "主机状态不在线");
@@ -112,7 +112,7 @@ public class AllocateService extends AbstractService {
             }
             for (HostEntity host : list) {
                 List<ConfigQuery> queryList = Arrays.asList(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).build(), ConfigQuery.builder().type(Constant.ConfigType.HOST).id(host.getHostId()).build());
-                host.setTotalCpu((int) (host.getTotalCpu() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_CPU)));
+                host.setTotalCpu((long) (host.getTotalCpu() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_CPU)));
                 host.setTotalMemory((long) (host.getTotalMemory() * (float) this.configService.getConfig(queryList, ConfigKey.DEFAULT_OVER_MEMORY)));
             }
             //获取满足的主机列表
@@ -125,7 +125,7 @@ public class AllocateService extends AbstractService {
 
             if (host == null) {
                 if (cpu > 0 && memory > 0) {
-                    Map<Integer, Float> scoreMap = new HashMap<>(list.size());
+                    Map<Long, Float> scoreMap = new HashMap<>(list.size());
                     for (HostEntity entity : list) {
                         List<ConfigQuery> queryList = Arrays.asList(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(0).build(), ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(entity.getHostId()).build());
                         float cpuWeight = this.configService.getConfig(queryList, ConfigKey.DEFAULT_ALLOCATE_HOST_CPU_WEIGHT);
@@ -156,7 +156,7 @@ public class AllocateService extends AbstractService {
         if (!ObjectUtils.isEmpty(arch) && !arch.equalsIgnoreCase(host.getArch())) {
             return false;
         }
-        int allocateCpu = host.getAllocationCpu() + cpu;
+        long allocateCpu = host.getAllocationCpu() + cpu;
         long allocationMemory = host.getAllocationMemory() + memory;
         return host.getTotalCpu() > allocateCpu && host.getTotalMemory() > allocationMemory;
     }
@@ -167,10 +167,10 @@ public class AllocateService extends AbstractService {
         for (HostEntity host : hosts) {
             List<GuestEntity> guestList = this.guestDao.listRunningByHostId(host.getHostId());
             if (guestList == null) {
-                host.setAllocationCpu(0);
+                host.setAllocationCpu(0L);
                 host.setAllocationMemory(0L);
             } else {
-                host.setAllocationCpu(guestList.stream().mapToInt(GuestEntity::getCpu).sum());
+                host.setAllocationCpu(guestList.stream().mapToLong(GuestEntity::getCpu).sum());
                 host.setAllocationMemory(guestList.stream().mapToLong(GuestEntity::getMemory).sum());
             }
             this.hostDao.update(host);

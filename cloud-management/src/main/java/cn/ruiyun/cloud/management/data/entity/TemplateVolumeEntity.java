@@ -32,11 +32,11 @@ public class TemplateVolumeEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = TEMPLATE_VOLUME_ID)
-    private Integer templateVolumeId;
+    private Long templateVolumeId;
     @TableField(TEMPLATE_ID)
-    private Integer templateId;
+    private Long templateId;
     @TableField(STORAGE_ID)
-    private Integer storageId;
+    private Long storageId;
     @TableField(TEMPLATE_NAME)
     private String name;
     @TableField(TEMPLATE_PATH)

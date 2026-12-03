@@ -31,7 +31,7 @@ public class DestroyNetworkOperateServiceImpl extends AbstractOperateService<Des
     @Override
     public void operate(DestroyNetworkOperate param) {
             List<HostEntity> hosts = hostDao.listByStatus(Constant.HostStatus.ONLINE);
-            List<Integer> hostIds = hosts.stream().map(HostEntity::getHostId).collect(Collectors.toList());
+            List<Long> hostIds = hosts.stream().map(HostEntity::getHostId).collect(Collectors.toList());
             DestroyHostNetworkOperate operate = DestroyHostNetworkOperate.builder().id(UUID.randomUUID().toString())
                     .title(param.getTitle())
                     .networkId(param.getNetworkId())

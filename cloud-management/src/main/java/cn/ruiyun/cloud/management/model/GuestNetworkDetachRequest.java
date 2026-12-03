@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestNetworkDetachRequest {
-    private int guestId;
-    private int guestNetworkId;
+    private long guestId;
+    private long guestNetworkId;
 
     public void validate() {
         if (guestId <= 0) {

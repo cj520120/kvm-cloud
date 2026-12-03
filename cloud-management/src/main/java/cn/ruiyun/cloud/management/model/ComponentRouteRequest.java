@@ -13,9 +13,9 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ComponentRouteRequest {
-    private int componentId;
+    private long componentId;
     private String destIp;
-    private int cidr;
+    private long cidr;
     private String nexthop;
 
     public void validate() {

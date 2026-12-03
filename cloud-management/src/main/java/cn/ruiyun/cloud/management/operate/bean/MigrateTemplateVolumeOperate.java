@@ -15,8 +15,8 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class MigrateTemplateVolumeOperate extends BaseOperateParam {
-    private int sourceTemplateVolumeId;
-    private int targetTemplateVolumeId;
+    private long sourceTemplateVolumeId;
+    private long targetTemplateVolumeId;
 
     @Override
     public int getType() {

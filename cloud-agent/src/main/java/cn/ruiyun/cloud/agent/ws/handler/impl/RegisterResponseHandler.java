@@ -28,7 +28,7 @@ public class RegisterResponseHandler implements PacketHandler {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.AGENT_REGISTER_RESPONSE;
     }
 

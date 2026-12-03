@@ -13,8 +13,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class DnsModel {
-    private int id;
-    private int networkId;
+    private long id;
+    private long networkId;
     private String domain;
     private String ip;
 

@@ -6,6 +6,7 @@ import cn.ruiyun.cloud.common.error.CodeException;
 import cn.ruiyun.cloud.common.gson.GsonBuilderUtil;
 import cn.ruiyun.cloud.common.util.Constant;
 import cn.ruiyun.cloud.common.util.ErrorCode;
+import cn.ruiyun.cloud.common.util.FunctionUtils;
 import cn.ruiyun.cloud.management.data.dao.ComponentGuestDao;
 import cn.ruiyun.cloud.management.data.dao.RouteStrategyDao;
 import cn.ruiyun.cloud.management.data.entity.*;
@@ -64,7 +65,7 @@ public class ComponentService extends AbstractService {
         StorageEntity storage = storageList.stream().findFirst().orElseGet(() -> this.allocateService.allocateStorage(Constant.StorageCategory.VOLUME, 0));
         GuestEntity guest = GuestEntity.builder()
                 .name(NameUtil.generateGuestName())
-                .groupId(0)
+                .groupId(0L)
                 .templateId(template.getTemplateId())
                 .uuid(UUID.randomUUID().toString())
                 .description(Constant.ComponentType.getComponentName(component.getComponentType()).toUpperCase() + " Guest[" + component.getNetworkId() + "]")
@@ -73,11 +74,11 @@ public class ComponentService extends AbstractService {
                 .cpu(systemCpu)
                 .share(systemCpuShare)
                 .memory(systemMemory)
-                .cdRoom(0)
+                .cdRoom(0L)
                 .bindHostId(host.getHostId())
-                .hostId(0)
-                .lastHostId(0)
-                .schemeId(0)
+                .hostId(0L)
+                .lastHostId(0L)
+                .schemeId(0L)
                 .arch(host.getArch())
                 .otherId(component.getComponentId())
                 .guestIp("")
@@ -164,7 +165,7 @@ public class ComponentService extends AbstractService {
         return componentGuest;
     }
 
-    public ComponentEntity getComponentById(Integer componentId) {
+    public ComponentEntity getComponentById(Long componentId) {
         ComponentEntity component = this.componentDao.findById(componentId);
         if (component == null) {
             throw new CodeException(ErrorCode.NETWORK_COMPONENT_NOT_FOUND, "组件不存在");
@@ -172,12 +173,12 @@ public class ComponentService extends AbstractService {
         return component;
     }
 
-    public List<ComponentEntity> listComponentByIds(List<Integer> componentIds) {
+    public List<ComponentEntity> listComponentByIds(List<Long> componentIds) {
         return this.componentDao.listByIds(componentIds);
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public boolean checkNetworkIsEnableComponent(int networkId) {
+    public boolean checkNetworkIsEnableComponent(long networkId) {
 
         List<ConfigQuery> queryList = new ArrayList<>();
         queryList.add(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(0).build());
@@ -204,17 +205,17 @@ public class ComponentService extends AbstractService {
         Iterator<ComponentGuestEntity> iterator = componentGuestList.iterator();
         while (iterator.hasNext()) {
             ComponentGuestEntity componentGuest = iterator.next();
-            GuestEntity guest = this.guestDao.findById(componentGuest.getGuestId());
+            GuestEntity guest = FunctionUtils.ignoreErrorCall(()-> this.guestDao.findById(componentGuest.getGuestId()));
             if (guest == null) {
                 this.componentGuestDao.deleteById(componentGuest.getComponentGuestId());
-                componentGuestList.remove(componentGuest);
+                iterator.remove();
                 log.warn("组件虚拟机不存在，清理组件信息，guest_id={}", componentGuest.getGuestId());
             } else if (Objects.equals(SystemUtil.COMPONENT_VERSION, componentGuest.getComponentVersion())) {
                 checkComponentGuestStatus(guest, componentGuest);
             }
         }
         boolean componentReady = false;
-        List<Integer> masterHostIds = masterHostList.stream().map(HostEntity::getHostId).collect(Collectors.toList());
+        List<Long> masterHostIds = masterHostList.stream().map(HostEntity::getHostId).collect(Collectors.toList());
         for (ComponentGuestEntity componentGuest : componentGuestList) {
             if (masterHostIds.contains(componentGuest.getHostId()) && Objects.equals(SystemUtil.COMPONENT_VERSION, componentGuest.getComponentVersion())) {
                 //只检查主节点是否就绪
@@ -236,7 +237,7 @@ public class ComponentService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void checkAndCreateMissComponentGuest(int componentId, int hostId) {
+    public void checkAndCreateMissComponentGuest(long componentId, long hostId) {
         ComponentEntity component = this.componentDao.findById(componentId);
         if (component == null) {
             return;
@@ -266,7 +267,7 @@ public class ComponentService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void cleanOldComponentGuest(int componentID, List<Integer> masterHostIds) {
+    public void cleanOldComponentGuest(long componentID, List<Long> masterHostIds) {
         List<ComponentGuestEntity> componentGuestList = this.componentGuestDao.listByComponentId(componentID);
         for (ComponentGuestEntity componentGuest : componentGuestList) {
             if (!masterHostIds.contains(componentGuest.getHostId()) || !Objects.equals(SystemUtil.COMPONENT_VERSION, componentGuest.getComponentVersion())) {
@@ -295,10 +296,10 @@ public class ComponentService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void cleanUnlinkComponentGuest(int componentId) {
+    public void cleanUnlinkComponentGuest(long componentId) {
         List<GuestEntity> systemGuestList = this.guestDao.listComponentGuest(componentId);
         List<ComponentGuestEntity> componentGuestList = this.componentGuestDao.listByComponentId(componentId);
-        List<Integer> componentGuestIds = componentGuestList.stream().map(ComponentGuestEntity::getGuestId).collect(Collectors.toList());
+        List<Long> componentGuestIds = componentGuestList.stream().map(ComponentGuestEntity::getGuestId).collect(Collectors.toList());
         for (GuestEntity systemGuest : systemGuestList) {
             //删除不存在的组件虚拟机
             if (!componentGuestIds.contains(systemGuest.getGuestId())) {
@@ -393,11 +394,11 @@ public class ComponentService extends AbstractService {
         }
     }
 
-    public List<ComponentEntity> listComponentByNetworkId(Integer networkId) {
+    public List<ComponentEntity> listComponentByNetworkId(Long networkId) {
         return this.componentDao.listByNetworkId(networkId);
     }
 
-    public ComponentGuestEntity findComponentGuestById(int componentGuestId) {
+    public ComponentGuestEntity findComponentGuestById(long componentGuestId) {
         return this.componentGuestDao.findById(componentGuestId);
     }
 
@@ -405,11 +406,11 @@ public class ComponentService extends AbstractService {
         this.componentGuestDao.update(componentGuest);
     }
 
-    public void deleteComponentGuest(Integer guestId) {
+    public void deleteComponentGuest(Long guestId) {
         this.componentGuestDao.deleteByGuestId(guestId);
     }
 
-    public RouteStrategyEntity findRouteStrategyById(Integer id) {
+    public RouteStrategyEntity findRouteStrategyById(Long id) {
         RouteStrategyEntity route = this.routeStrategyDao.findById(id);
         if (route == null) {
             throw new CodeException(ErrorCode.NETWORK_ROUTE_NOT_FOUND, "路由策略不存在");
@@ -417,27 +418,27 @@ public class ComponentService extends AbstractService {
         return route;
     }
 
-    public List<RouteStrategyEntity> listRouteStrategyByComponentId(int componentId) {
+    public List<RouteStrategyEntity> listRouteStrategyByComponentId(long componentId) {
         return this.routeStrategyDao.listByComponentId(componentId);
     }
 
-    public void deleteRouteStrategyById(Integer id) {
+    public void deleteRouteStrategyById(Long id) {
         RouteStrategyEntity route = this.routeStrategyDao.findById(id);
         if (route == null) {
             throw new CodeException(ErrorCode.NETWORK_ROUTE_NOT_FOUND, "路由策略不存在");
         }
         this.routeStrategyDao.deleteById(id);
         NotifyContextHolderUtil.append(NotifyData.<List<DnsModel>>builder().id(route.getComponentId()).type(Constant.NotifyType.UPDATE_COMPONENT_ROUTE).build());
-        NotifyContextHolderUtil.append(NotifyData.<Integer>builder().id(id).type(Constant.NotifyType.UPDATE_ROUTE).data(route.getComponentId()).build());
+        NotifyContextHolderUtil.append(NotifyData.<Long>builder().id(id).type(Constant.NotifyType.UPDATE_ROUTE).data(route.getComponentId()).build());
     }
 
-    public Page<RouteStrategyEntity> searchRouteStrategy(int componentId, String keyword, int no, int size) {
+    public Page<RouteStrategyEntity> searchRouteStrategy(long componentId, String keyword, long no, long size) {
 
         Page<RouteStrategyEntity> page = this.routeStrategyDao.search(componentId, keyword, no, size);
         return page;
     }
 
-    public RouteStrategyEntity createRoute(int componentId, String destIp, int cidr, String nexthop) {
+    public RouteStrategyEntity createRoute(long componentId, String destIp, long cidr, String nexthop) {
         ComponentEntity component = this.getComponentById(componentId);
         if (component == null) {
             throw new CodeException(ErrorCode.NETWORK_COMPONENT_NOT_FOUND, "组件不存在");
@@ -455,7 +456,7 @@ public class ComponentService extends AbstractService {
 
         RouteStrategyEntity route = this.routeStrategyDao.create(componentId, destIp, cidr, nexthop);
         NotifyContextHolderUtil.append(NotifyData.<List<DnsModel>>builder().id(route.getComponentId()).type(Constant.NotifyType.UPDATE_COMPONENT_ROUTE).build());
-        NotifyContextHolderUtil.append(NotifyData.<Integer>builder().id(route.getId()).type(Constant.NotifyType.UPDATE_ROUTE).data(componentId).build());
+        NotifyContextHolderUtil.append(NotifyData.<Long>builder().id(route.getId()).type(Constant.NotifyType.UPDATE_ROUTE).data(componentId).build());
         return route;
 
     }

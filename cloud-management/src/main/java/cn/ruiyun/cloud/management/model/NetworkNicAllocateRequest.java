@@ -13,8 +13,8 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NetworkNicAllocateRequest {
-    private int guestNetworkId;
-    private int allocateId;
+    private long guestNetworkId;
+    private long allocateId;
     private String allocateDescription;
 
     public void validate() {

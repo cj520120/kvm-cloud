@@ -15,9 +15,9 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MigrateGuestOperate extends BaseOperateParam {
-    private int guestId;
-    private int sourceHostId;
-    private int toHostId;
+    private long guestId;
+    private long sourceHostId;
+    private long toHostId;
 
     @Override
     public int getType() {

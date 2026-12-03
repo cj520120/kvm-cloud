@@ -17,8 +17,8 @@ import java.util.List;
 @AllArgsConstructor
 @SuperBuilder
 public class DestroyHostNetworkOperate extends BaseOperateParam {
-    private int networkId;
-    private List<Integer> nextHostIds;
+    private long networkId;
+    private List<Long> nextHostIds;
 
     @Override
     public int getType() {

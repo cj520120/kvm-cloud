@@ -59,12 +59,12 @@ public class VncListen extends AbstractWsService<WsMessage<byte[]>, ByteBuffer> 
     }
 
     @Override
-    protected int getTimeoutSeconds() {
+    protected long getTimeoutSeconds() {
         return 30;
     }
 
     @Override
-    protected int getSocketType() {
+    protected long getSocketType() {
         return SocketType.VNC_SOCKET;
     }
 

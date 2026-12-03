@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestCdAttachRequest {
-    private int guestId;
-    private int templateId;
+    private long guestId;
+    private long templateId;
 
     public void validate() {
         if (guestId <= 0) {

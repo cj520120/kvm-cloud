@@ -17,8 +17,8 @@ import java.util.List;
 @AllArgsConstructor
 @SuperBuilder
 public class DestroyHostStorageOperate extends BaseOperateParam {
-    private int storageId;
-    private List<Integer> nextHostIds;
+    private long storageId;
+    private List<Long> nextHostIds;
 
 
     @Override

@@ -15,7 +15,7 @@ import org.springframework.util.StringUtils;
 public class ConfigUpdateRequest {
     private String configKey;
     private int allocateType;
-    private int allocateId;
+    private long allocateId;
     private String configValue;
 
     public void validate() {

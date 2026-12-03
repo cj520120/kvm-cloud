@@ -16,7 +16,7 @@ public class NetworkDao {
     @Autowired
     private NetworkMapper mapper;
 
-    public NetworkEntity findById(int id) {
+    public NetworkEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -24,7 +24,7 @@ public class NetworkDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<NetworkEntity> search(String type, String status, String bridgeType, String keyword, int no, int size) {
+    public Page<NetworkEntity> search(String type, String status, String bridgeType, String keyword, long no, long size) {
         QueryWrapper<NetworkEntity> wrapper = new QueryWrapper<>();
         if (!ObjectUtils.isEmpty(keyword)) {
             String condition = "%" + keyword + "%";
@@ -39,8 +39,8 @@ public class NetworkDao {
         if (!ObjectUtils.isEmpty(bridgeType)) {
             wrapper.eq(NetworkEntity.NETWORK_BRIDGE_TYPE, bridgeType);
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
+        long nOffset = (no - 1) * size;
         wrapper.last("limit " + nOffset + ", " + size);
         List<NetworkEntity> networkList = this.mapper.selectList(wrapper);
         Page<NetworkEntity> page = Page.create(nCount, nOffset, size);
@@ -49,7 +49,7 @@ public class NetworkDao {
     }
 
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -62,7 +62,7 @@ public class NetworkDao {
         return entity;
     }
 
-    public List<NetworkEntity> listNetworkByIds(List<Integer> networkIds) {
+    public List<NetworkEntity> listNetworkByIds(List<Long> networkIds) {
         if (ObjectUtils.isEmpty(networkIds)) {
             return new ArrayList<>();
         }

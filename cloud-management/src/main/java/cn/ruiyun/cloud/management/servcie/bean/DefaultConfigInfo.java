@@ -15,8 +15,8 @@ public class DefaultConfigInfo<T> {
     private T value;
     private String description;
     private int allocateType;
-    private int allocateId;
-    private int valueType;
+    private long allocateId;
+    private long valueType;
     private Object valueOptions;
     private boolean intern;
     private ConfigConvert<T> convert;

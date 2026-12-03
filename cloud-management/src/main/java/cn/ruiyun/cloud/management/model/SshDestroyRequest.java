@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SshDestroyRequest {
-    private int id;
+    private long id;
 
     public void validate() {
         if (id <= 0) {

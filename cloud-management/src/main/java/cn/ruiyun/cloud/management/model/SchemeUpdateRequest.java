@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SchemeUpdateRequest {
-    private int schemeId;
+    private long schemeId;
     private String name;
     private int cpu;
     private long memory;

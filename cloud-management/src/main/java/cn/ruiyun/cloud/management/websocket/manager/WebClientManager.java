@@ -12,9 +12,9 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class WebClientManager {
-    public final static Map<Integer, List<Client>> WEB_CLIENT_MAP = new HashMap<>();
+    public final static Map<Long, List<Client>> WEB_CLIENT_MAP = new HashMap<>();
 
-    public static void addClient(int userId, Client webSocket) {
+    public static void addClient(long userId, Client webSocket) {
         synchronized (WEB_CLIENT_MAP) {
             List<Client> userList = WEB_CLIENT_MAP.computeIfAbsent(userId, k -> new CopyOnWriteArrayList<>());
             userList.add(webSocket);

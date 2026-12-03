@@ -15,12 +15,12 @@ public class RouteStrategyModel {
     /**
      * 主键ID
      */
-    private int id;
+    private long id;
 
     /**
      * 组件/网络唯一标识
      */
-    private int componentId;
+    private long componentId;
 
     /**
      * 目标网段IP
@@ -30,7 +30,7 @@ public class RouteStrategyModel {
     /**
      * 子网掩码
      */
-    private int cidr;
+    private long cidr;
 
     /**
      * 下一跳IP

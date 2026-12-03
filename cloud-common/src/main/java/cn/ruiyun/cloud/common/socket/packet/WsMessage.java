@@ -13,6 +13,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class WsMessage<T> {
-    private int command;
+    private long command;
     private T data;
 }

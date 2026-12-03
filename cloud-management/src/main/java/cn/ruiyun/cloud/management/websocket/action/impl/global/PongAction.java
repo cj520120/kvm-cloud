@@ -18,7 +18,7 @@ public class PongAction implements WsAction<Object> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.PONG;
     }
 }

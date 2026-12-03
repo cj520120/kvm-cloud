@@ -25,13 +25,13 @@ public class ConfigEntity {
     public static final String CONFIG_VALUE = "config_value";
 
     @TableId(type = IdType.AUTO, value = CONFIG_ID)
-    private Integer id;
+    private Long id;
     @TableField(CONFIG_KEY)
     private String configKey;
     @TableField(CONFIG_ALLOCATE_TYPE)
     private Integer allocateType;
     @TableField(CONFIG_ALLOCATE_ID)
-    private Integer allocateId;
+    private Long allocateId;
     @TableField(CONFIG_VALUE)
     private String configValue;
 }

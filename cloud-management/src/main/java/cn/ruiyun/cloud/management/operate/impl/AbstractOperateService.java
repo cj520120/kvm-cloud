@@ -253,7 +253,7 @@ public abstract class AbstractOperateService<T extends BaseOperateParam, V exten
                 .build();
     }
 
-    protected Map<String, Object> loadGuestConfig(int hostId, int guestId) {
+    protected Map<String, Object> loadGuestConfig(long hostId, long guestId) {
         List<ConfigQuery> queryList = new ArrayList<>();
         queryList.add(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(0).build());
         if (hostId > 0) {
@@ -265,7 +265,7 @@ public abstract class AbstractOperateService<T extends BaseOperateParam, V exten
         return this.configService.loadSystemConfig(queryList);
     }
 
-    protected Map<String, Object> loadVolumeConfig(int storageId, int volumeId) {
+    protected Map<String, Object> loadVolumeConfig(long storageId, long volumeId) {
         List<ConfigQuery> queryList = new ArrayList<>();
         queryList.add(ConfigQuery.builder().type(Constant.ConfigType.DEFAULT).id(0).build());
         if (storageId > 0) {

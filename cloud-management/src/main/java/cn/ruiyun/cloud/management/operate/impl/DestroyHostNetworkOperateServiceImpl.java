@@ -82,7 +82,7 @@ public class DestroyHostNetworkOperateServiceImpl extends AbstractOperateService
 
 
         if (resultUtil.getCode() == ErrorCode.SUCCESS) {
-            List<Integer> hostIds = new ArrayList<>(param.getNextHostIds());
+            List<Long> hostIds = new ArrayList<>(param.getNextHostIds());
             if (!hostIds.isEmpty()) {
                 hostIds.remove(0);
             }

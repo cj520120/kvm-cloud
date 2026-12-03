@@ -13,7 +13,7 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestDiskModifyRequest {
-    private int guestId;
+    private long guestId;
     private int deviceId;
     private String driver;
 

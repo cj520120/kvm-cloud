@@ -16,7 +16,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class DownloadTemplateOperate extends BaseOperateParam {
 
-    private int templateVolumeId;
+    private long templateVolumeId;
 
     @Override
     public int getType() {

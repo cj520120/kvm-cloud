@@ -31,7 +31,7 @@ public class SchemeEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = SCHEME_ID)
-    private Integer schemeId;
+    private Long schemeId;
     @TableField(SCHEME_NAME)
     private String name;
     @TableField(SCHEME_CPU)

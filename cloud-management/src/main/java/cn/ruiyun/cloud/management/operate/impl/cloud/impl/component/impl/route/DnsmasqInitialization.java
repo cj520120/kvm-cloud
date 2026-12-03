@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class DnsmasqInitialization extends BaseInitialization {
-    private static final int MIN_DHCP_SIZE = 2;
+    private static final long MIN_DHCP_SIZE = 2;
 
 
     @Override
@@ -40,7 +40,7 @@ public class DnsmasqInitialization extends BaseInitialization {
     }
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return 0;
     }
 

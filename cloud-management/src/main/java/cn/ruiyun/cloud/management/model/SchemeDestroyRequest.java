@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SchemeDestroyRequest {
-    private int schemeId;
+    private long schemeId;
 
     public void validate() {
         if (schemeId <= 0) {

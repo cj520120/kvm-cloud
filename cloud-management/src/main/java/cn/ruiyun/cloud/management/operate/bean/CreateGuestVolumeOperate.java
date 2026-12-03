@@ -14,7 +14,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class CreateGuestVolumeOperate extends CreateVolumeOperate {
-    private int guestId;
+    private long guestId;
 
     @Override
     public int getType() {

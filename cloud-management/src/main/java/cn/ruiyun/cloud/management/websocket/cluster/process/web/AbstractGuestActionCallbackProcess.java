@@ -29,7 +29,7 @@ public abstract class AbstractGuestActionCallbackProcess extends AbstractCluster
     @Data
     @Builder
     public static class GuestDetail {
-        private int id;
+        private long id;
         private String name;
         private String ip;
         private String description;

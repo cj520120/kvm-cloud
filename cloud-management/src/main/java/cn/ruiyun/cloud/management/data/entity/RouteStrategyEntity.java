@@ -33,13 +33,13 @@ public class RouteStrategyEntity {
      * 主键ID
      */
     @TableId(type = IdType.AUTO, value = ID)
-    private Integer id;
+    private Long id;
 
     /**
      * 组件/网络唯一标识
      */
     @TableField(COMPONENT_ID)
-    private int componentId;
+    private long componentId;
 
     /**
      * 目标网段IP
@@ -51,7 +51,7 @@ public class RouteStrategyEntity {
      * 子网掩码
      */
     @TableField(CIDR)
-    private int cidr;
+    private long cidr;
 
     /**
      * 下一跳IP

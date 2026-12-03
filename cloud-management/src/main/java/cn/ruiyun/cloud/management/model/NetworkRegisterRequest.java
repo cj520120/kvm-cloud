@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NetworkRegisterRequest {
-    private int networkId;
+    private long networkId;
 
     public void validate() {
         if (networkId <= 0) {

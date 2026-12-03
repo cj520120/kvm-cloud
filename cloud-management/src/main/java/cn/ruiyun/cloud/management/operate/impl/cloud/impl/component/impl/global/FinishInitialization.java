@@ -73,7 +73,7 @@ public class FinishInitialization extends BaseInitialization {
     }
 
     @Override
-    public int getOrder() {
+    public long getOrder() {
         return Integer.MAX_VALUE;
     }
 }

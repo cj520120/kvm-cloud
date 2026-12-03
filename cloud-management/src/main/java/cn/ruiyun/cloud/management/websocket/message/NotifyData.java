@@ -16,7 +16,7 @@ import java.util.Objects;
 @Builder
 public class NotifyData<T> {
     private int type;
-    private int id;
+    private long id;
     private T data;
     private long version;
 

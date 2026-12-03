@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ComponentRouteDeleteRequest {
-    private int id;
+    private long id;
 
     public void validate() {
         if (id <= 0) {

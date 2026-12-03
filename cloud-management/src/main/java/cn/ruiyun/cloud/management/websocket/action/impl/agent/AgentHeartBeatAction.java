@@ -46,7 +46,7 @@ public class AgentHeartBeatAction implements WsAction<byte[]> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.AGENT_HEART_BEAT;
     }
 }

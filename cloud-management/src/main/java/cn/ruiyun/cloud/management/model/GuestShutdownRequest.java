@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestShutdownRequest {
-    private int guestId;
+    private long guestId;
     private boolean force;
 
     public void validate() {

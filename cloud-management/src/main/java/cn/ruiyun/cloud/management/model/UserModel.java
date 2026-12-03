@@ -22,7 +22,7 @@ public class UserModel {
     /**
      * userId
      */
-    private int userId;
+    private long userId;
     /**
      * 用户名
      */
@@ -30,11 +30,11 @@ public class UserModel {
     /**
      * 登录方式
      */
-    private int loginType;
+    private long loginType;
     /**
      * 用户类型
      */
-    private int userType;
+    private long userType;
     /**
      * 登录名
      */

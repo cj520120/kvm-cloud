@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class CreateSshAuthorizedModel {
-    private Integer id;
+    private Long id;
     private String name;
     private String publicKey;
     private String privateKey;

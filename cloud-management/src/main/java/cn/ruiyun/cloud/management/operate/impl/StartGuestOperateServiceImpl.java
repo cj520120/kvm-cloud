@@ -52,7 +52,7 @@ public class StartGuestOperateServiceImpl extends AbstractOsOperateService<Start
         if (guest.getStatus() != Constant.GuestStatus.STARTING) {
             throw new CodeException(ErrorCode.GUEST_NOT_STOP, "虚拟机[" + guest.getName() + "]状态不正确:" + guest.getStatus());
         }
-        int hostRole = guest.getType() == Constant.GuestType.COMPONENT ? HostRole.MASTER : HostRole.WORK;
+        long hostRole = guest.getType() == Constant.GuestType.COMPONENT ? HostRole.MASTER : HostRole.WORK;
         log.info("开始启动主机,guestId={} hostId={} hostRole={}", guest.getGuestId(), param.getHostId(), hostRole);
 
         HostEntity host = this.allocateService.allocateHost(hostRole, guest.getLastHostId(), guest.getArch(), param.getHostId(), guest.getCpu(), guest.getMemory());
@@ -140,7 +140,7 @@ public class StartGuestOperateServiceImpl extends AbstractOsOperateService<Start
                 guest.setExtern(GsonBuilderUtil.create().toJson(extern));
                 this.guestDao.update(guest);
             } else {
-                guest.setHostId(0);
+                guest.setHostId(0L);
                 guest.setStatus(Constant.GuestStatus.STOP);
             }
             this.guestDao.update(guest);
@@ -155,7 +155,7 @@ public class StartGuestOperateServiceImpl extends AbstractOsOperateService<Start
         List<VolumeEntity> volumes = volumeDao.listByGuestId(guest.getGuestId());
 
         List<String> disks = new ArrayList<>();
-        Map<Integer, StorageEntity> storageMap = Maps.newHashMap();
+        Map<Long, StorageEntity> storageMap = Maps.newHashMap();
         volumes.sort(Comparator.comparingInt(VolumeEntity::getDeviceId));
         for (VolumeEntity volume : volumes) {
             if (volume.getStatus() != Constant.VolumeStatus.READY) {

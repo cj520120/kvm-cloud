@@ -13,7 +13,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TemplateModel {
-    private int templateId;
+    private long templateId;
     private String name;
     private String uri;
     private String arch;

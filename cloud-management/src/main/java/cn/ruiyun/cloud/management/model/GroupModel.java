@@ -22,7 +22,7 @@ public class GroupModel {
     /**
      * 群组ID
      */
-    private int groupId;
+    private long groupId;
     /**
      * 群组名称
      */

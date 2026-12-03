@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestCdDetachRequest {
-    private int guestId;
+    private long guestId;
 
     public void validate() {
         if (guestId <= 0) {

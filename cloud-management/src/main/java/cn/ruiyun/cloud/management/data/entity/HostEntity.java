@@ -48,7 +48,7 @@ public class HostEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = HOST_ID)
-    private Integer hostId;
+    private Long hostId;
     @TableField(HOST_DISPLAY_NAME)
     private String displayName;
     @TableField(CLIENT_ID)
@@ -68,15 +68,15 @@ public class HostEntity {
     @TableField(HOST_URI)
     private String uri;
     @TableField(HOST_ROLE)
-    private Integer role;
+    private Long role;
     @TableField(HOST_ALLOCATION_MEMORY)
     private Long allocationMemory;
     @TableField(HOST_ALLOCATION_CPU)
-    private Integer allocationCpu;
+    private Long allocationCpu;
     @TableField(HOST_TOTAL_MEMORY)
     private Long totalMemory;
     @TableField(HOST_TOTAL_CPU)
-    private Integer totalCpu;
+    private Long totalCpu;
     @TableField(HOST_CPU_ARCH)
     private String arch;
     @TableField(HOST_CPU_VENDOR)

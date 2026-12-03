@@ -48,14 +48,14 @@ public class NetworkService extends AbstractService {
     @Autowired
     private AllocateService allocateService;
 
-    public List<GuestNetworkEntity> listGuestNetworks(int guestId) {
+    public List<GuestNetworkEntity> listGuestNetworks(long guestId) {
         List<GuestNetworkEntity> networkList = guestNetworkDao.listByGuestId(guestId);
         networkList.sort(Comparator.comparingInt(GuestNetworkEntity::getDeviceId));
 
         return networkList;
     }
 
-    public NetworkEntity getNetworkInfo(int networkId) {
+    public NetworkEntity getNetworkInfo(long networkId) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -63,7 +63,7 @@ public class NetworkService extends AbstractService {
         return network;
     }
 
-    public Page<NetworkEntity> search(String type, String status, String bridgeType, String keyword, int no, int size) {
+    public Page<NetworkEntity> search(String type, String status, String bridgeType, String keyword, long no, long size) {
         Page<NetworkEntity> page = this.networkDao.search(type, status, bridgeType, keyword, no, size);
 //        return ResultUtil.success(Page.convert(page, source -> BeanConverter.convert(source, SimpleNetworkModel.class)));
         return page;
@@ -75,7 +75,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public NetworkEntity createNetwork(String name, SubnetNetwork subnetNetwork, String bridge, String dns, String domain, int type, int vlanId, int basicNetworkId, int bridgeType) {
+    public NetworkEntity createNetwork(String name, SubnetNetwork subnetNetwork, String bridge, String dns, String domain, int type, long vlanId, long basicNetworkId, int bridgeType) {
 
 
         NetworkEntity basicNetwork;
@@ -118,7 +118,7 @@ public class NetworkService extends AbstractService {
         List<String> ips = SubnetCalculator.listRangeIps(subnetNetwork.getFirstIp(), subnetNetwork.getLastIp());
         for (String ip : ips) {
             GuestNetworkEntity guestNetwork = GuestNetworkEntity.builder()
-                    .allocateId(0)
+                    .allocateId(0L)
                     .allocateType(Constant.NetworkAllocateType.DEFAULT)
                     .allocateDescription("")
                     .ip(ip)
@@ -160,7 +160,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public NetworkEntity registerNetwork(int networkId) {
+    public NetworkEntity registerNetwork(long networkId) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -174,7 +174,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public NetworkEntity maintenanceNetwork(int networkId) {
+    public NetworkEntity maintenanceNetwork(long networkId) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -186,7 +186,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public NetworkEntity destroyNetwork(int networkId) {
+    public NetworkEntity destroyNetwork(long networkId) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -217,12 +217,12 @@ public class NetworkService extends AbstractService {
         return network;
     }
 
-    public List<ComponentEntity> listNetworkComponent(int networkId) {
+    public List<ComponentEntity> listNetworkComponent(long networkId) {
         return this.componentMapper.listByNetworkId(networkId);
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public ComponentEntity createComponent(int networkId, int type) {
+    public ComponentEntity createComponent(long networkId, int type) {
         NetworkEntity network = this.networkDao.findById(networkId);
         if (network == null) {
             throw new CodeException(ErrorCode.NETWORK_NOT_FOUND, "网络不存在");
@@ -248,7 +248,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void destroyComponent(int componentId) {
+    public void destroyComponent(long componentId) {
         ComponentEntity component = this.componentMapper.findById(componentId);
         if (component == null) {
             return;
@@ -300,20 +300,20 @@ public class NetworkService extends AbstractService {
 
     }
 
-    public List<NatEntity> listComponentNat(int componentId) {
+    public List<NatEntity> listComponentNat(long componentId) {
         List<NatEntity> entityList = this.natMapper.listByComponentId(componentId);
 
         return entityList;
 
     }
 
-    public Page<NatEntity> searchComponentNat(String keyword, int componentId, int no, int size) {
+    public Page<NatEntity> searchComponentNat(String keyword, long componentId, long no, long size) {
         Page<NatEntity> page = this.natMapper.search(keyword, componentId, no, size);
         return page;
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public NatEntity createComponentNat(int componentId, int localPort, String protocol, String remoteIp, int remotePort) {
+    public NatEntity createComponentNat(long componentId, long localPort, String protocol, String remoteIp, long remotePort) {
         ComponentEntity component = this.componentMapper.findById(componentId);
         if (component == null) {
             throw new CodeException(ErrorCode.NETWORK_COMPONENT_NOT_FOUND, "网络组件不存在");
@@ -325,7 +325,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void deleteComponentNat(int natId) {
+    public void deleteComponentNat(long natId) {
         NatEntity entity = this.natMapper.findById(natId);
         if (entity == null) {
             return;
@@ -335,13 +335,13 @@ public class NetworkService extends AbstractService {
 
     }
 
-    public List<GuestNetworkEntity> listNetworkNic(int networkId) {
+    public List<GuestNetworkEntity> listNetworkNic(long networkId) {
         List<GuestNetworkEntity> list = this.guestNetworkDao.listByNetworkId(networkId);
         return list;
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestNetworkEntity allocateSpecialNetworkNic(int guestNetworkId, int allocateId, String allocateDescription) {
+    public GuestNetworkEntity allocateSpecialNetworkNic(long guestNetworkId, long allocateId, String allocateDescription) {
         if (guestNetworkId <= 0) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "参数错误");
         }
@@ -360,7 +360,7 @@ public class NetworkService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GuestNetworkEntity releaseSpecialNetworkNic(int guestNetworkId) {
+    public GuestNetworkEntity releaseSpecialNetworkNic(long guestNetworkId) {
         GuestNetworkEntity guestNetwork = this.guestNetworkDao.findById(guestNetworkId);
         if (guestNetwork == null) {
             throw new CodeException(ErrorCode.PARAM_ERROR, "参数错误");
@@ -373,7 +373,7 @@ public class NetworkService extends AbstractService {
     }
 
 
-    public List<NetworkEntity> listNetworkByIds(List<Integer> networkIds) {
+    public List<NetworkEntity> listNetworkByIds(List<Long> networkIds) {
         return this.networkDao.listNetworkByIds(networkIds);
     }
 

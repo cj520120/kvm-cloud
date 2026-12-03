@@ -50,7 +50,7 @@ public class CreateHostOperateServiceImpl extends AbstractOperateService<CreateH
         List<StorageEntity> storageList = this.storageDao.listByStatus(Constant.StorageStatus.READY);
 
         List<NetworkEntity> networkList = this.networkDao.listAll();
-        Map<Integer, NetworkEntity> networkMap = networkList.stream().collect(Collectors.toMap(NetworkEntity::getNetworkId, Function.identity()));
+        Map<Long, NetworkEntity> networkMap = networkList.stream().collect(Collectors.toMap(NetworkEntity::getNetworkId, Function.identity()));
         Map<String, Object> systemConfig = this.loadGuestConfig(param.getHostId(), 0);
         List<StorageCreateRequest> createStorageRequest = storageList.stream().filter(storage -> {
             if (storage.getType().equalsIgnoreCase(Constant.StorageType.LOCAL) && !Objects.equals(storage.getHostId(), host.getHostId())) {

@@ -88,9 +88,9 @@ public abstract class AbstractWsService<T extends WsMessage, V> {
 
     }
 
-    protected abstract int getSocketType();
+    protected abstract long getSocketType();
 
-    protected abstract int getTimeoutSeconds();
+    protected abstract long getTimeoutSeconds();
 
     @Scheduled(fixedDelay = 1000)
     public void check() {
@@ -103,7 +103,7 @@ public abstract class AbstractWsService<T extends WsMessage, V> {
         }
         List<Client> checkClients = new ArrayList<>(clients);
         checkClients.forEach(client -> {
-            int expireCount = Math.toIntExact((System.currentTimeMillis() - client.getLastActiveTime()) / (this.getTimeoutSeconds() * 1000L));
+            long expireCount = Math.toIntExact((System.currentTimeMillis() - client.getLastActiveTime()) / (this.getTimeoutSeconds() * 1000L));
             if (expireCount > 3) {
                 log.info("websocket 关闭超时连接:{},sessionId={}:{}", client, this.getName(), client.getSessionId());
                 FunctionUtils.ignoreRun(client::close);

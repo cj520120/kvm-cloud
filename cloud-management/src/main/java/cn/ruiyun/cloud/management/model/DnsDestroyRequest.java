@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DnsDestroyRequest {
-    private int dnsId;
+    private long dnsId;
 
     public void validate() {
         if (dnsId <= 0) {

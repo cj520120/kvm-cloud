@@ -89,7 +89,7 @@ public class CloudInitHelper {
     /**
      * 执行 CloudInit 完成状态检测命令，返回进程ID
      */
-    private static int executeCloudInitCheckCommand(Domain domain, int maxTimeoutSeconds) throws LibvirtException {
+    private static long executeCloudInitCheckCommand(Domain domain, int maxTimeoutSeconds) throws LibvirtException {
         List<String> cmdArgs = Arrays.asList("-c", CHECK_CLOUD_INIT_CMD);
         GuestExecArguments execArgs = new GuestExecArguments("sh", cmdArgs, true);
         QgaCommandRequest execRequest = new QgaCommandRequest(QgaCommand.GUEST_EXEC, execArgs);
@@ -113,7 +113,7 @@ public class CloudInitHelper {
      */
     private static boolean checkCloudInitFinished(Domain domain, long deadline) throws LibvirtException {
 
-        int pid = executeCloudInitCheckCommand(domain, 30);
+        long pid = executeCloudInitCheckCommand(domain, 30);
         GuestExecStatusArguments statusArgs = new GuestExecStatusArguments(pid);
         QgaCommandRequest statusRequest = new QgaCommandRequest(QgaCommand.GUEST_EXEC_STATUS, statusArgs);
         while (System.currentTimeMillis() < deadline) {
@@ -207,21 +207,21 @@ public class CloudInitHelper {
     @NoArgsConstructor
     @AllArgsConstructor
     private static class GuestExecStatusArguments {
-        private int pid;
+        private long pid;
     }
 
     @Data
     @NoArgsConstructor
     private static class GuestExecReturn {
         @SerializedName("pid")
-        private int pid;
+        private long pid;
     }
 
     @Data
     @NoArgsConstructor
     private static class GuestExecStatusReturn {
         @SerializedName("exitcode")
-        private Integer exitCode;
+        private Long exitCode;
         @SerializedName("out-data")
         private String output;
         @SerializedName("err-data")

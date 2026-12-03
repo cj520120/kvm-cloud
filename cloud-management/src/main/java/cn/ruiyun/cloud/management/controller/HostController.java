@@ -33,15 +33,15 @@ public class HostController extends BaseController {
 
     @GetMapping("/api/host/search")
     public ResultUtil<Page<HostModel>> search(@RequestParam(value = "keyword", required = false) String keyword,
-                                              @RequestParam("no") int no,
-                                              @RequestParam("size") int size) {
+                                              @RequestParam("no") long no,
+                                              @RequestParam("size") long size) {
         Page<HostEntity> page = hostService.search(keyword, no, size);
         Page<HostModel> pageModel = Page.convert(page, this.convertService::initHostModel);
         return ResultUtil.success(pageModel);
     }
 
     @GetMapping("/api/host/info")
-    public ResultUtil<HostModel> getHostInfo(@RequestParam("hostId") int hostId) {
+    public ResultUtil<HostModel> getHostInfo(@RequestParam("hostId") long hostId) {
         HostEntity entity = hostService.getHostInfo(hostId);
         return ResultUtil.success(convertService.initHostModel(entity));
     }

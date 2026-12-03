@@ -73,7 +73,7 @@ public class UserService extends AbstractService {
         return this.buildToken(loginInfoEntity);
     }
 
-    public UserEntity findUserById(int userId) {
+    public UserEntity findUserById(long userId) {
         return userDao.findById(userId);
     }
 
@@ -83,7 +83,7 @@ public class UserService extends AbstractService {
             throw new CodeException(ErrorCode.NO_LOGIN_ERROR, "登录已过期");
         }
         try {
-            Integer userId = cacheService.get(CacheKeyUtil.getTokenUser(token));
+            Long userId = cacheService.get(CacheKeyUtil.getTokenUser(token));
             if (userId == null) {
                 throw new CodeException(ErrorCode.NO_LOGIN_ERROR, "登录已过期");
             }
@@ -94,7 +94,7 @@ public class UserService extends AbstractService {
     }
 
 
-    public void updateSelfInfo(Integer userId, String userName, String oldPassword, String newPassword, String nonce) {
+    public void updateSelfInfo(Long userId, String userName, String oldPassword, String newPassword, String nonce) {
 
         UserEntity loginInfoEntity = this.userDao.findById(userId);
         if (loginInfoEntity == null) {
@@ -120,7 +120,7 @@ public class UserService extends AbstractService {
     }
 
 
-    public RefreshTokenInfo refreshToken(int userId) {
+    public RefreshTokenInfo refreshToken(long userId) {
         String token = this.cacheService.get(CacheKeyUtil.getUserToken(userId));
         this.cacheService.expire(CacheKeyUtil.getTokenUser(token), TimeUnit.HOURS.toMillis(1));
         return RefreshTokenInfo.builder().self(getUserInfo(userId)).expire(new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))).build();
@@ -140,7 +140,7 @@ public class UserService extends AbstractService {
         return entity;
     }
 
-    public UserEntity updateUser(int userId, String userName, short userType, short state) {
+    public UserEntity updateUser(long userId, String userName, short userType, short state) {
         UserEntity loginInfoEntity = this.userDao.findById(userId);
         if (loginInfoEntity == null) {
             throw new CodeException(ErrorCode.USER_NOT_FOUND, "登陆用户不存在");
@@ -166,12 +166,12 @@ public class UserService extends AbstractService {
         return list;
     }
 
-    public Page<UserEntity> search(String keyword, int no, int size) {
+    public Page<UserEntity> search(String keyword, long no, long size) {
         Page<UserEntity> page = this.userDao.search(keyword, no, size);
         return page;
     }
 
-    public UserEntity resetPassword(int userId, String password) {
+    public UserEntity resetPassword(long userId, String password) {
         UserEntity loginInfoEntity = this.userDao.findById(userId);
         if (loginInfoEntity == null) {
             throw new CodeException(ErrorCode.NO_LOGIN_ERROR, "登陆用户不存在");
@@ -185,7 +185,7 @@ public class UserService extends AbstractService {
     }
 
 
-    public void destroyUser(int userId) {
+    public void destroyUser(long userId) {
         this.userDao.deleteById(userId);
 
     }
@@ -200,14 +200,14 @@ public class UserService extends AbstractService {
         return model;
     }
 
-    public UserSignatureInfo getLoginSignature(Integer userId) {
+    public UserSignatureInfo getLoginSignature(Long userId) {
         UserEntity loginInfoBean = this.userDao.findById(userId);
         UserSignatureInfo model = UserSignatureInfo.builder().signature(loginInfoBean == null ? UUID.randomUUID().toString() : loginInfoBean.getLoginPasswordSalt()).nonce(String.valueOf(System.currentTimeMillis())).build();
         return model;
     }
 
 
-    public UserEntity getUserInfo(int userId) {
+    public UserEntity getUserInfo(long userId) {
         return this.cacheService.get(CacheKeyUtil.getUserInfo(userId), () -> {
             UserEntity findUser = userDao.findById(userId);
             if (findUser != null) {
@@ -219,7 +219,7 @@ public class UserService extends AbstractService {
     }
 
 
-    public boolean verifyPermission(int userId, int role) {
+    public boolean verifyPermission(long userId, int role) {
         UserEntity selfInfo = this.getUserInfo(userId);
         if (selfInfo == null) {
             return false;

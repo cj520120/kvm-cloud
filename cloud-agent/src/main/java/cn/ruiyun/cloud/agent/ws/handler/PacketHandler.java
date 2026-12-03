@@ -7,5 +7,5 @@ public interface PacketHandler {
 
     void process(WsClient wsClient, WsMessage<byte[]> wsMessage);
 
-    int getCommand();
+    long getCommand();
 }

@@ -42,12 +42,12 @@ public class ComponentListen extends AbstractWsService<WsMessage<MapData>, Strin
     }
 
     @Override
-    protected int getSocketType() {
+    protected long getSocketType() {
         return SocketType.COMPONENT_SOCKET;
     }
 
     @Override
-    protected int getTimeoutSeconds() {
+    protected long getTimeoutSeconds() {
         return 30;
     }
 

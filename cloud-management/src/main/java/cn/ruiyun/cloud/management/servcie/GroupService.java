@@ -28,12 +28,12 @@ public class GroupService extends AbstractService {
         return entity;
     }
 
-    public Page<GroupEntity> search(String keyword, int no, int size) {
+    public Page<GroupEntity> search(String keyword, long no, long size) {
         Page<GroupEntity> page = this.groupDao.search(keyword, no, size);
         return page;
     }
 
-    public GroupEntity getGroupById(Integer groupId) {
+    public GroupEntity getGroupById(Long groupId) {
         GroupEntity entity = groupDao.findById(groupId);
         if (entity == null) {
             throw new CodeException(ErrorCode.GROUP_NOT_FOUND, "群组不存在");
@@ -42,7 +42,7 @@ public class GroupService extends AbstractService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public GroupEntity updateGroup(int groupId, String groupName) {
+    public GroupEntity updateGroup(long groupId, String groupName) {
         GroupEntity entity = groupDao.findById(groupId);
         if (entity == null) {
             throw new CodeException(ErrorCode.GROUP_NOT_FOUND, "群组不存在");
@@ -55,7 +55,7 @@ public class GroupService extends AbstractService {
 
     @Transactional(rollbackFor = Exception.class)
 
-    public void deleteGroup(int groupId) {
+    public void deleteGroup(long groupId) {
         groupDao.deleteById(groupId);
         NotifyContextHolderUtil.append(NotifyData.<Void>builder().id(groupId).type(Constant.NotifyType.UPDATE_GROUP).build());
 
@@ -67,7 +67,7 @@ public class GroupService extends AbstractService {
     }
 
 
-    public List<GroupEntity> listGroupByIds(List<Integer> groupIds) {
+    public List<GroupEntity> listGroupByIds(List<Long> groupIds) {
         return this.groupDao.listByIds(groupIds);
     }
 }

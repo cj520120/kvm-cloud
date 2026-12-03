@@ -11,5 +11,5 @@ import java.lang.annotation.Target;
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ClusterSignRequire {
-    int timeout() default 60000;
+    long timeout() default 60000;
 }

@@ -15,8 +15,8 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChangeGuestCdRoomOperate extends BaseOperateParam {
-    private int guestId;
-    private int cdRoom;
+    private long guestId;
+    private long cdRoom;
 
 
     @Override

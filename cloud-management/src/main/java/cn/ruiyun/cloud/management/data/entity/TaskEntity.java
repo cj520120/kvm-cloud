@@ -31,7 +31,7 @@ public class TaskEntity {
     @TableId(type = IdType.INPUT, value = TASK_ID)
     private String taskId;
     @TableField(TASK_VERSION)
-    private Integer version;
+    private Long version;
     @TableField(TASK_TITLE)
     private String title;
     @TableField(TASK_TYPE)

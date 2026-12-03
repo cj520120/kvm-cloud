@@ -33,13 +33,13 @@ public class VolumeController extends BaseController {
     }
 
     @GetMapping("/api/volume/search")
-    public ResultUtil<Page<SimpleVolumeModel>> search(@RequestParam(value = "storageId", required = false) Integer storageId,
+    public ResultUtil<Page<SimpleVolumeModel>> search(@RequestParam(value = "storageId", required = false) Long storageId,
                                                       @RequestParam(value = "status", required = false) Integer status,
-                                                      @RequestParam(value = "templateId", required = false) Integer templateId,
+                                                      @RequestParam(value = "templateId", required = false) Long templateId,
                                                       @RequestParam(value = "volumeType", required = false) String volumeType,
                                                       @RequestParam(value = "keyword", required = false) String keyword,
-                                                      @RequestParam("no") int no,
-                                                      @RequestParam("size") int size) {
+                                                      @RequestParam("no") long no,
+                                                      @RequestParam("size") long size) {
         Page<VolumeEntity> page = this.volumeService.search(storageId, status, templateId, volumeType, keyword, no, size);
         Page<SimpleVolumeModel> model = Page.create(page);
         model.setList(this.convertService.initSimpleVolumeModels(page.getList()));
@@ -47,7 +47,7 @@ public class VolumeController extends BaseController {
     }
 
     @GetMapping("/api/volume/not/attach/all")
-    public ResultUtil<List<SimpleVolumeModel>> listNoAttachVolumes(@RequestParam(value = "guestId", defaultValue = "0") int guestId) {
+    public ResultUtil<List<SimpleVolumeModel>> listNoAttachVolumes(@RequestParam(value = "guestId", defaultValue = "0") long guestId) {
         List<VolumeEntity> volumes = this.volumeService.listNoAttachVolumes(guestId);
 
         List<SimpleVolumeModel> models = this.convertService.initSimpleVolumeModels(volumes);
@@ -55,7 +55,7 @@ public class VolumeController extends BaseController {
     }
 
     @GetMapping("/api/volume/info")
-    public ResultUtil<VolumeModel> getVolumeInfo(@RequestParam("volumeId") int volumeId) {
+    public ResultUtil<VolumeModel> getVolumeInfo(@RequestParam("volumeId") long volumeId) {
         VolumeEntity volume = this.volumeService.getVolumeById(volumeId);
         return ResultUtil.success(this.convertService.initVolumeModel(volume));
     }

@@ -29,18 +29,18 @@ public class NatEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = NAT_ID)
-    private Integer natId;
+    private Long natId;
     @TableField(COMPONENT_ID)
-    private Integer componentId;
+    private Long componentId;
     @TableField(PROTOCOL)
     private String protocol;
     @TableField(LOCAL_PORT)
-    private int localPort;
+    private long localPort;
 
     @TableField(REMOTE_IP)
     private String remoteIp;
     @TableField(REMOTE_PORT)
-    private int remotePort;
+    private long remotePort;
     @TableField(CREATE_TIME)
     private Date createTime;
 

@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class GuestInfoOperate extends BaseOperateParam {
-    private int guestId;
+    private long guestId;
 
     @Override
     public int getType() {

@@ -12,6 +12,6 @@ public interface ComponentInitialization {
 
     void initialize(CloudConfig config, GuestEntity guest, NetworkEntity network, ComponentEntity component, ComponentGuestEntity componentGuest);
 
-    int getOrder();
+    long getOrder();
 
 }

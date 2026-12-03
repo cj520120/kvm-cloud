@@ -15,7 +15,7 @@ import java.util.Date;
 @AllArgsConstructor
 @SuperBuilder
 public class SimpleGuestModel {
-    private int guestId;
+    private long guestId;
     private String uuid;
     private String name;
     private String description;
@@ -23,14 +23,14 @@ public class SimpleGuestModel {
     private long memory;
     private String arch;
     private int share;
-    private int cdRoom;
-    private int hostId;
-    private int schemeId;
-    private int bindHostId;
-    private int lastHostId;
+    private long cdRoom;
+    private long hostId;
+    private long schemeId;
+    private long bindHostId;
+    private long lastHostId;
     private int type;
-    private int networkId;
-    private int groupId;
+    private long networkId;
+    private long groupId;
     private int status;
     private int systemCategory;
     private int bootstrapType;

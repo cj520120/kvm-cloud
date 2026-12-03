@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class StorageUpdateSupportCategoryRequest {
-    private int storageId;
+    private long storageId;
     private int supportCategory;
 
     public void validate() {

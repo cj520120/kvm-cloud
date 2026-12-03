@@ -24,7 +24,7 @@ public class SshAuthorizedEntity {
     public static final String SSH_PRIVATE_KEY = "ssh_private_key";
 
     @TableId(type = IdType.AUTO, value = ID)
-    private Integer id;
+    private Long id;
     @TableField(SSH_NAME)
     private String sshName;
     @TableField(SSH_PUBLIC_KEY)

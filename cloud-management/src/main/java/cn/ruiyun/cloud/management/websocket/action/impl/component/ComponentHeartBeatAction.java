@@ -47,7 +47,7 @@ public class ComponentHeartBeatAction implements WsAction<MapData> {
     }
 
     @Override
-    public int getCommand() {
+    public long getCommand() {
         return Constant.SocketCommand.COMPONENT_HEART_BEAT;
     }
 }

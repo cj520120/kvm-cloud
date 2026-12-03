@@ -10,9 +10,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MemGraphicsInfo {
-    private int guestId;
+    private long guestId;
     private String guestName;
     private String protocol;
-    private int hostId;
+    private long hostId;
     private String password;
 }

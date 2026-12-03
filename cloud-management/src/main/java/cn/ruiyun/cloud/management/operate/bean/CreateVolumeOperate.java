@@ -15,8 +15,8 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class CreateVolumeOperate extends BaseOperateParam {
-    private int volumeId;
-    private int templateId;
+    private long volumeId;
+    private long templateId;
 
     @Override
     public int getType() {

@@ -64,8 +64,8 @@ public class HostInfo implements Serializable {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Topology {
-        private int id;
-        private int number;
+        private long id;
+        private long number;
         private long memory;
         private List<Cell> cells;
 
@@ -74,9 +74,9 @@ public class HostInfo implements Serializable {
         @NoArgsConstructor
         @AllArgsConstructor
         public static class Cell {
-            private int id;
-            private int socketId;
-            private int coreId;
+            private long id;
+            private long socketId;
+            private long coreId;
         }
     }
 
@@ -85,7 +85,7 @@ public class HostInfo implements Serializable {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Cpu {
-        private int number;
+        private long number;
         /**
          * 系统架构
          */

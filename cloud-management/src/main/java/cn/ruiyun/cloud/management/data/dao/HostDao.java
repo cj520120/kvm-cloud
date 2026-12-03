@@ -16,7 +16,7 @@ public class HostDao {
     @Autowired
     private HostMapper mapper;
 
-    public HostEntity findById(int id) {
+    public HostEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -29,7 +29,7 @@ public class HostDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public Page<HostEntity> search(String keyword, int no, int size) {
+    public Page<HostEntity> search(String keyword, long no, long size) {
         QueryWrapper<HostEntity> wrapper = new QueryWrapper<>();
         if (!ObjectUtils.isEmpty(keyword)) {
             String condition = "%" + keyword + "%";
@@ -38,8 +38,8 @@ public class HostDao {
                     .or().like(HostEntity.HOST_OS_NAME, condition);
 
         }
-        int nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
-        int nOffset = (no - 1) * size;
+        long nCount = Math.toIntExact(this.mapper.selectCount(wrapper));
+        long nOffset = (no - 1) * size;
         wrapper.last("limit " + nOffset + ", " + size);
         List<HostEntity> list = this.mapper.selectList(wrapper);
         Page<HostEntity> page = Page.create(nCount, nOffset, size);
@@ -47,7 +47,7 @@ public class HostDao {
         return page;
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -60,7 +60,7 @@ public class HostDao {
         return entity;
     }
 
-    public List<HostEntity> listByIds(List<Integer> hostIds) {
+    public List<HostEntity> listByIds(List<Long> hostIds) {
         if (ObjectUtils.isEmpty(hostIds)) {
             return new ArrayList<>();
         }

@@ -36,19 +36,19 @@ public class StorageService extends AbstractHostStorageService {
         return storageList;
     }
 
-    public Page<StorageEntity> search(Integer storageType, Integer storageStatus, String keyword, int no, int size) {
+    public Page<StorageEntity> search(String storageType, Long storageStatus, String keyword, long no, long size) {
 
         Page<StorageEntity> page = this.storageDao.search(storageType, storageStatus, keyword, no, size);
         return page;
     }
 
-    public List<StorageEntity> listChildrenStorage(int storageId) {
+    public List<StorageEntity> listChildrenStorage(long storageId) {
 
         List<StorageEntity> list = this.storageDao.listStorageByParentStorageId(storageId);
         return list;
     }
 
-    public StorageEntity getStorageInfo(int storageId) {
+    public StorageEntity getStorageInfo(long storageId) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -57,7 +57,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity migrateStorage(int sourceStorageId, int destStorageId) {
+    public StorageEntity migrateStorage(long sourceStorageId, long destStorageId) {
         StorageEntity sourceStorage = this.storageDao.findById(sourceStorageId);
         StorageEntity destStorage = this.storageDao.findById(destStorageId);
         if (sourceStorage == null || (sourceStorage.getStatus() != Constant.StorageStatus.READY && sourceStorage.getStatus() != Constant.StorageStatus.MAINTENANCE)) {
@@ -190,8 +190,8 @@ public class StorageService extends AbstractHostStorageService {
                 .description(description)
                 .name(storageName)
                 .type(type)
-                .hostId(0)
-                .parentId(0)
+                .hostId(0L)
+                .parentId(0L)
                 .param(param)
                 .mountPath(mountPath)
                 .supportCategory(supportCategory)
@@ -215,7 +215,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity registerStorage(int storageId) {
+    public StorageEntity registerStorage(long storageId) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -238,7 +238,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity updateStorageSupportCategory(int storageId, int supportCategory) {
+    public StorageEntity updateStorageSupportCategory(long storageId, int supportCategory) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -252,7 +252,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity maintenanceStorage(int storageId) {
+    public StorageEntity maintenanceStorage(long storageId) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -286,7 +286,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity clearUnLinkVolume(int storageId) {
+    public StorageEntity clearUnLinkVolume(long storageId) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");
@@ -297,7 +297,7 @@ public class StorageService extends AbstractHostStorageService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public StorageEntity destroyStorage(int storageId) {
+    public StorageEntity destroyStorage(long storageId) {
         StorageEntity storage = this.storageDao.findById(storageId);
         if (storage == null) {
             throw new CodeException(ErrorCode.STORAGE_NOT_FOUND, "存储池不存在");

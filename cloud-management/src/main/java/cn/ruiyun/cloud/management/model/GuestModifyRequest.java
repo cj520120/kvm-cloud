@@ -13,12 +13,12 @@ import org.springframework.util.StringUtils;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuestModifyRequest {
-    private int guestId;
+    private long guestId;
     private int category;
     private int bootstrapType;
     private String description;
-    private int schemeId;
-    private int groupId;
+    private long schemeId;
+    private long groupId;
 
     public void validate() {
         if (guestId <= 0) {

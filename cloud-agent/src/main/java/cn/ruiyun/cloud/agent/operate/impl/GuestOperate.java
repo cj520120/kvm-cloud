@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 public class GuestOperate {
 
 
-    private static int bit(final int i) {
+    private static long bit(final long i) {
         return 1 << i;
     }
 
@@ -480,12 +480,12 @@ public class GuestOperate {
         /**
          * live migration
          */
-        static final int VIR_MIGRATE_LIVE = bit(0);
+        static final long VIR_MIGRATE_LIVE = bit(0);
 
         /**
          * direct source -> dest host control channel
          */
-        static final int VIR_MIGRATE_PEER2PEER = bit(1);
+        static final long VIR_MIGRATE_PEER2PEER = bit(1);
 
         /**
          * tunnel migration data over libvirtd connection
@@ -493,45 +493,45 @@ public class GuestOperate {
          * @apiNote Note the less-common spelling that we're stuck with:
          * VIR_MIGRATE_TUNNELLED should be VIR_MIGRATE_TUNNELED
          */
-        static final int VIR_MIGRATE_TUNNELLED = bit(2);
+        static final long VIR_MIGRATE_TUNNELLED = bit(2);
 
         /**
          * persist the VM on the destination
          */
-        static final int VIR_MIGRATE_PERSIST_DEST = bit(3);
+        static final long VIR_MIGRATE_PERSIST_DEST = bit(3);
 
         /**
          * undefine the VM on the source
          */
-        static final int VIR_MIGRATE_UNDEFINE_SOURCE = bit(4);
+        static final long VIR_MIGRATE_UNDEFINE_SOURCE = bit(4);
 
         /**
          * pause on remote side
          */
-        static final int VIR_MIGRATE_PAUSED = bit(5);
+        static final long VIR_MIGRATE_PAUSED = bit(5);
 
         /**
          * migration with non-shared storage with full disk copy
          */
-        static final int VIR_MIGRATE_NON_SHARED_DISK = bit(6);
+        static final long VIR_MIGRATE_NON_SHARED_DISK = bit(6);
 
         /**
          * migration with non-shared storage with incremental copy
          * (same base image shared between source and destination)
          */
-        static final int VIR_MIGRATE_NON_SHARED_INC = bit(7);
+        static final long VIR_MIGRATE_NON_SHARED_INC = bit(7);
 
         /**
          * protect for changing domain configuration through the
          * whole migration process; this will be used automatically
          * when supported
          */
-        static final int VIR_MIGRATE_CHANGE_PROTECTION = bit(8);
+        static final long VIR_MIGRATE_CHANGE_PROTECTION = bit(8);
 
         /**
          * force migration even if it is considered unsafe
          */
-        static final int VIR_MIGRATE_UNSAFE = bit(9);
+        static final long VIR_MIGRATE_UNSAFE = bit(9);
     }
 
     private void cleanVmResource(String xml) {

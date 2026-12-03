@@ -324,7 +324,7 @@ public class ConfigService {
         return map;
     }
 
-    public List<ConfigInfo> listConfig(int allocateType, int allocateId) {
+    public List<ConfigInfo> listConfig(int allocateType, long allocateId) {
         List<ConfigInfo> list = new ArrayList<>();
         Map<String, ConfigInfo> map = new HashMap<>();
         if (allocateType == Constant.ConfigType.DEFAULT) {
@@ -358,7 +358,7 @@ public class ConfigService {
         return list;
     }
 
-    public ConfigInfo createConfig(String configKey, int allocateType, int allocateId, String configValue) {
+    public ConfigInfo createConfig(String configKey, int allocateType, long allocateId, String configValue) {
         ConfigEntity entity = this.configDao.findByAllocateKey(configKey, allocateType, allocateId);
         if (entity != null) {
             throw new CodeException(ErrorCode.CONFIG_EXISTS_ERROR, "配置项已存在");
@@ -369,7 +369,7 @@ public class ConfigService {
         return this.initConfigInfo(entity);
     }
 
-    public ConfigInfo updateConfig(String configKey, int allocateType, int allocateId, String configValue) {
+    public ConfigInfo updateConfig(String configKey, int allocateType, long allocateId, String configValue) {
         ConfigEntity entity = this.configDao.findByAllocateKey(configKey, allocateType, allocateId);
         boolean isFind = entity != null;
         if (!isFind) {
@@ -389,12 +389,12 @@ public class ConfigService {
         return this.initConfigInfo(entity);
     }
 
-    public void deleteAllocateConfig(int allocateType, int allocateId) {
+    public void deleteAllocateConfig(int allocateType, long allocateId) {
         this.configDao.deleteByAllocate(allocateType, allocateId);
 
     }
 
-    public ConfigInfo deleteConfig(int id) {
+    public ConfigInfo deleteConfig(long id) {
         ConfigEntity entity = this.configDao.findById(id);
         if (entity == null) {
             throw new CodeException(ErrorCode.CONFIG_NOT_EXISTS_ERROR, "配置项不存在");

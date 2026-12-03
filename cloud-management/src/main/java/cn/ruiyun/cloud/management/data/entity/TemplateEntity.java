@@ -33,7 +33,7 @@ public class TemplateEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = TEMPLATE_ID)
-    private Integer templateId;
+    private Long templateId;
     @TableField(TEMPLATE_NAME)
     private String name;
     @TableField(TEMPLATE_URI)

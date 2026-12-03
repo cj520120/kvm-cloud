@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 public class CreateVxLanNetworkOperate extends BaseOperateParam {
-    private int networkId;
+    private long networkId;
 
     @Override
     public int getType() {

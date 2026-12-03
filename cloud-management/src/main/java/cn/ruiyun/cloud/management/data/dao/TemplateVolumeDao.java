@@ -14,7 +14,7 @@ public class TemplateVolumeDao {
     @Autowired
     private TemplateVolumeMapper mapper;
 
-    public TemplateVolumeEntity findById(int id) {
+    public TemplateVolumeEntity findById(long id) {
         return mapper.selectById(id);
     }
 
@@ -22,7 +22,7 @@ public class TemplateVolumeDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public void deleteById(int id) {
+    public void deleteById(long id) {
         mapper.deleteById(id);
     }
 
@@ -35,23 +35,23 @@ public class TemplateVolumeDao {
         return entity;
     }
 
-    public List<TemplateVolumeEntity> listByStorageId(int storageId) {
+    public List<TemplateVolumeEntity> listByStorageId(long storageId) {
         return mapper.selectList(new QueryWrapper<TemplateVolumeEntity>().eq(TemplateVolumeEntity.STORAGE_ID, storageId));
     }
 
-    public void deleteByTemplateId(Integer templateId) {
+    public void deleteByTemplateId(Long templateId) {
         mapper.delete(new QueryWrapper<TemplateVolumeEntity>().eq(TemplateVolumeEntity.TEMPLATE_ID, templateId));
     }
 
-    public List<TemplateVolumeEntity> listByTemplateId(Integer templateId) {
+    public List<TemplateVolumeEntity> listByTemplateId(Long templateId) {
         return mapper.selectList(new QueryWrapper<TemplateVolumeEntity>().eq(TemplateVolumeEntity.TEMPLATE_ID, templateId));
     }
 
-    public void deleteByStorageId(int storageId) {
+    public void deleteByStorageId(long storageId) {
         mapper.delete(new QueryWrapper<TemplateVolumeEntity>().eq(TemplateVolumeEntity.STORAGE_ID, storageId));
     }
 
-    public void deleteBatchIds(Collection<Integer> collect) {
+    public void deleteBatchIds(Collection<Long> collect) {
         mapper.deleteBatchIds(collect);
     }
 }

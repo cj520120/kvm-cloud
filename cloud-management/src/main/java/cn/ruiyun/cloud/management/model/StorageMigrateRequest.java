@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StorageMigrateRequest {
-    private int sourceStorageId;
-    private int destStorageId;
+    private long sourceStorageId;
+    private long destStorageId;
 
     public void validate() {
         if (sourceStorageId <= 0) {

@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GroupDestroyRequest {
-    private int groupId;
+    private long groupId;
 
     public void validate() {
         if (groupId <= 0) {

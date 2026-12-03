@@ -86,7 +86,7 @@ public class InitHostNetworkOperateServiceImpl extends AbstractOperateService<In
     @Override
     public void onFinish(InitHostNetworkOperate param, ResultUtil<Void> resultUtil) {
         if (resultUtil.getCode() == ErrorCode.SUCCESS) {
-            List<Integer> hostIds = new ArrayList<>(param.getNextHostIds());
+            List<Long> hostIds = new ArrayList<>(param.getNextHostIds());
             if (!hostIds.isEmpty()) {
                 hostIds.remove(0);
             }

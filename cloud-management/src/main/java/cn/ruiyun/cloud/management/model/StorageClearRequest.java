@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class StorageClearRequest {
-    private int storageId;
+    private long storageId;
 
     public void validate() {
         if (storageId <= 0) {

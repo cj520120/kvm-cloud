@@ -25,7 +25,7 @@ public class GroupEntity {
     public static final String CREATE_TIME = "create_time";
 
     @TableId(type = IdType.AUTO, value = GROUP_ID)
-    private Integer groupId;
+    private Long groupId;
 
     @TableField(GROUP_NAME)
     private String groupName;

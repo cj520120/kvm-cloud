@@ -15,8 +15,8 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChangeGuestNetworkInterfaceOperate extends BaseOperateParam {
-    private int guestNetworkId;
-    private int guestId;
+    private long guestNetworkId;
+    private long guestId;
     private boolean attach;
 
     @Override

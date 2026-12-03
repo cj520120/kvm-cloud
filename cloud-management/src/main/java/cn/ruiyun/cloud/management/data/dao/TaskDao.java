@@ -22,7 +22,7 @@ public class TaskDao {
         return mapper.selectList(new QueryWrapper<>());
     }
 
-    public List<TaskEntity> listCanRunTask(int count) {
+    public List<TaskEntity> listCanRunTask(long count) {
         QueryWrapper<TaskEntity> wrapper = new QueryWrapper<TaskEntity>().lt(TaskEntity.EXPIRE_TIME, new Date(System.currentTimeMillis()));
         wrapper.last("limit 0," + count);
         return this.mapper.selectList(wrapper);
@@ -40,7 +40,7 @@ public class TaskDao {
         mapper.keep(taskId, expireTime);
     }
 
-    public int updateVersion(String taskId, int oldVersion, Date expireTime) {
+    public long updateVersion(String taskId, long oldVersion, Date expireTime) {
         return mapper.updateVersion(taskId, oldVersion, expireTime);
     }
 
